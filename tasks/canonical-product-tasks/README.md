@@ -5,6 +5,7 @@ An illustration of product work as one line of 64 activities in ten stages, from
 | File | What it is |
 |---|---|
 | [index.html](index.html) | The illustrated page: the spectrum, the whole line as a five-line chart with loop returns, and every activity stage by stage |
+| [canonical-product-tasks-findings.pptx](canonical-product-tasks-findings.pptx) | The findings as an 18-slide presentation: the opportunity, the five bands, the whole line, the human calls and what they share, one slide per stage, the groundwork, and what is still open. Editable, with speaker notes |
 | [activities.md](activities.md) | The same content as text, generated |
 | [activities.json](activities.json) | The data; edit this, then rebuild |
 | `build.py`, `page.css`, `page.js` | The generator and the page's styles and script |
