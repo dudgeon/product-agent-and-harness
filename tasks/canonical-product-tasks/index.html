@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canonical Product Tasks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one line read top to bottom. A five-line staff shows all 64 activities at once;
+   below it each stage hangs off a vertical rail, with a five-step meter on every activity. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #141c28; --muted: #556072; --rule: #d5dbe4; --tint: #e9edf3;
+  --b1: #1f5fbf; --b2: #5a93dc; --b3: #8b8a9c; --b4: #dd9140; --b5: #c4501c;
+  --b1t: #1a4f9f; --b2t: #2d5f9f; --b3t: #55546a; --b4t: #8a5311; --b5t: #a23f12;
+  --link: #1a4f9f;
+  --display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151d; --surface: #18202b; --fg: #e8ecf2; --muted: #a0abbb; --rule: #2c3644; --tint: #1e2733;
+    --b1: #4c8dee; --b2: #86b4ee; --b3: #9c9bb0; --b4: #e6a45a; --b5: #ee7a45;
+    --b1t: #8fb8f5; --b2t: #a9c9f2; --b3t: #c0bfd0; --b4t: #f0bd85; --b5t: #f59a70;
+    --link: #8fb8f5; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151d; --surface: #18202b; --fg: #e8ecf2; --muted: #a0abbb; --rule: #2c3644; --tint: #1e2733;
+  --b1: #4c8dee; --b2: #86b4ee; --b3: #9c9bb0; --b4: #e6a45a; --b5: #ee7a45;
+  --b1t: #8fb8f5; --b2t: #a9c9f2; --b3t: #c0bfd0; --b4t: #f0bd85; --b5t: #f59a70;
+  --link: #8fb8f5; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.55 var(--body); }
+.wrap { max-width: 72rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 3.5rem; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--b1); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; font-weight: 700; max-width: 16ch; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+section { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.top { display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow, .lbl, .snum, .aid, .move, dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; line-height: 1.5; max-width: 62ch; }
+.sub { color: var(--muted); max-width: 65ch; }
+.fine { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+
+.b1 { background: var(--b1); fill: var(--b1); } .b2 { background: var(--b2); fill: var(--b2); }
+.b3 { background: var(--b3); fill: var(--b3); } .b4 { background: var(--b4); fill: var(--b4); }
+.b5 { background: var(--b5); fill: var(--b5); }
+.b1t { color: var(--b1t); } .b2t { color: var(--b2t); } .b3t { color: var(--b3t); } .b4t { color: var(--b4t); } .b5t { color: var(--b5t); }
+
+/* legend doubles as the filter */
+.legend { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.fb { width: 100%; height: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.fb:hover { border-color: var(--muted); }
+.fb[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.sw { display: block; height: 6px; border-radius: 3px; }
+.ln { font-family: var(--display); font-size: 1rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.ct { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ld { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.dist { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+.dist span { min-width: 3px; }
+.dist.all { height: 12px; }
+
+/* the staff */
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 0.75rem; }
+.staff { display: block; width: 100%; min-width: 64rem; height: auto; font-family: var(--body); }
+.staff .sl { stroke: var(--rule); stroke-width: 1; fill: none; }
+.staff .col { fill: var(--tint); opacity: 0.55; }
+.staff .bl { fill: var(--muted); font-size: 14px; }
+.staff .sn { fill: var(--muted); font: 500 12px var(--mono); letter-spacing: 0.06em; }
+.staff .st { fill: var(--fg); font: 600 16px var(--display); }
+.staff a:hover .st { text-decoration: underline; }
+.staff .trace { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.45; }
+.staff .nt { stroke: var(--surface); stroke-width: 2; cursor: pointer; transition: opacity 0.15s; }
+.staff a:hover .nt, .staff a:focus .nt { stroke: var(--fg); }
+.staff .dot { stroke: none; }
+.staff .ret { fill: none; stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.staff .ret.big { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: none; }
+.staff .ahp { fill: var(--muted); }
+.staff .rl { fill: var(--fg); font-size: 14px; font-style: italic; }
+.dim .staff .nt.off { opacity: 0.12; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem 2rem; }
+.note { border-top: 2px solid var(--fg); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.note h4 { font: 600 1.05rem/1.3 var(--display); text-wrap: balance; }
+.note p { color: var(--muted); font-size: 0.95rem; }
+
+/* stage by stage */
+.linehead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.ghost { font: 500 0.85rem var(--body); color: var(--fg); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.75rem; cursor: pointer; }
+.ghost:hover { border-color: var(--muted); }
+.line { gap: 0; }
+.line .linehead { margin-bottom: 1.5rem; }
+.stage { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 2rem; flex-direction: unset; padding-bottom: 2.5rem; scroll-margin-top: 1rem; }
+.shead { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+.shead h3 { font-size: 1.9rem; line-height: 1; font-weight: 700; }
+.snum { font-size: 0.8rem; }
+.goal { font-size: 1rem; line-height: 1.35; }
+.move { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+.acts { border-left: 2px solid var(--fg); display: flex; flex-direction: column; min-width: 0; }
+.act { position: relative; padding: 1rem 0 1rem 1.5rem; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: 1rem; transition: opacity 0.15s; min-width: 0; }
+.act::before { content: ""; position: absolute; left: -6px; top: 1.45rem; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
+.act:target { background: var(--tint); }
+.act header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; }
+.act h4 { font: 600 1.1rem/1.3 var(--display); flex: 1 1 14rem; min-width: 0; }
+.aid { font-variant-numeric: tabular-nums; min-width: 2.2rem; }
+.place { display: inline-flex; align-items: center; gap: 0.6rem; }
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--rule); }
+.meter i.on { height: 12px; }
+.meter i.on.b1 { background: var(--b1); } .meter i.on.b2 { background: var(--b2); } .meter i.on.b3 { background: var(--b3); }
+.meter i.on.b4 { background: var(--b4); } .meter i.on.b5 { background: var(--b5); }
+.chip { font: 600 0.8rem var(--body); white-space: nowrap; min-width: 7.5rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; }
+.two p { font-size: 0.95rem; }
+.why { color: var(--muted); }
+.lbl { display: block; margin-bottom: 0.2rem; }
+details { font-size: 0.9rem; }
+summary { cursor: pointer; color: var(--link); width: fit-content; }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 2rem; padding-top: 0.75rem; }
+dl .wide { grid-column: 1 / -1; }
+dt { margin-bottom: 0.15rem; }
+dd ul { margin: 0; padding-left: 1.1rem; }
+.ev { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 0.3rem; white-space: nowrap; }
+.none { color: var(--muted); list-style: none; margin-left: -1.1rem; }
+.return { padding: 0.9rem 0 0 1.5rem; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.return a { font-style: normal; white-space: nowrap; }
+.dim .act.off { opacity: 0.28; }
+.foot { border-top: 1px solid var(--rule); padding-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+.foot p { max-width: 80ch; }
+
+@media (max-width: 860px) {
+  .legend { grid-template-columns: 1fr; }
+  .fb { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+  .sw { width: 1.5rem; flex: none; } .ln { flex: 1; } .ld { flex-basis: 100%; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .shead { position: static; }
+  .two, dl { grid-template-columns: minmax(0, 1fr); }
+  .act { padding-left: 1.1rem; } .return { padding-left: 1.1rem; }
+  .chip { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<p class="eyebrow">Product agent and harness research · a five-year view</p>
+<h1>Canonical product tasks of the future</h1>
+<p class="lede">Coding is already scaling. The larger opportunity is scaling problem discovery, intent, shaping, enterprise coordination, and market learning alongside it. This timeline maps that work across 64 activities at a five-year horizon, placing each on a spectrum from work agents will likely run on their own to calls that remain human judgment.</p>
+</header>
+
+<section class="spectrum" aria-labelledby="h-spec">
+<h2 id="h-spec">The spectrum</h2>
+<p class="sub">Five bands. Select one to pick out its activities along the line.</p>
+<ul class="legend"><li><button type="button" class="fb" id="f-band-1" data-band="1" aria-pressed="false"><span class="sw b1"></span><span class="ln"><strong>Runs itself</strong> <span class="ct">13</span></span><span class="ld">Likely fully automated. Agents run the work end to end; people see results and exceptions.</span></button></li><li><button type="button" class="fb" id="f-band-2" data-band="2" aria-pressed="false"><span class="sw b2"></span><span class="ln"><strong>Agent-led</strong> <span class="ct">18</span></span><span class="ld">Agents do the work within limits people set. People sample the output and tune the limits.</span></button></li><li><button type="button" class="fb" id="f-band-3" data-band="3" aria-pressed="false"><span class="sw b3"></span><span class="ln"><strong>Shared</strong> <span class="ct">13</span></span><span class="ld">Agents draft, prepare, and check. People settle the parts that carry risk or ambiguity.</span></button></li><li><button type="button" class="fb" id="f-band-4" data-band="4" aria-pressed="false"><span class="sw b4"></span><span class="ln"><strong>Person-led</strong> <span class="ct">12</span></span><span class="ld">A person leads the work. Agents widen the search, speed the mechanics, and argue the other side.</span></button></li><li><button type="button" class="fb" id="f-band-5" data-band="5" aria-pressed="false"><span class="sw b5"></span><span class="ln"><strong>Human judgment</strong> <span class="ct">8</span></span><span class="ld">High judgment and accountability. The call belongs to a person; agents supply evidence.</span></button></li></ul>
+<div class="dist all" role="img" aria-label="64 activities: 13 runs itself, 18 agent-led, 13 shared, 12 person-led, 8 human judgment"><span class="b1" style="flex:13" title="Runs itself: 13"></span><span class="b2" style="flex:18" title="Agent-led: 18"></span><span class="b3" style="flex:13" title="Shared: 13"></span><span class="b4" style="flex:12" title="Person-led: 12"></span><span class="b5" style="flex:8" title="Human judgment: 8"></span></div>
+<p class="fine">Placements describe where most instances of an activity are likely to sit in about five years at a large, regulated enterprise, judged by the direction and pace of today&#x27;s evidence. They are tendencies. High-stakes instances of agent-run work will still draw human attention, and many placements assume groundwork few enterprises have finished, including written-down knowledge, rules held as data, and safe places to test.</p>
+</section>
+
+<section class="score" aria-labelledby="h-score">
+<h2 id="h-score">The whole line</h2>
+<p class="sub">Each mark is one activity, in order. Height shows the band. Select a mark to jump to it.</p>
+<div class="scroll"><svg class="staff" viewBox="0 0 1704 336" role="img" aria-labelledby="stt std"><title id="stt">The 64 activities in sequence, placed by band</title><desc id="std">Ten stages run left to right. Each activity is a mark on one of five lines, from Runs itself at the bottom to Human judgment at the top. Arcs under the lines show where the work loops back.</desc>
+<line class="sl" x1="142" x2="1696" y1="212" y2="212"/>
+<circle class="b1 dot" cx="10" cy="212" r="6"/>
+<text class="bl" x="22" y="217">Runs itself</text>
+<line class="sl" x1="142" x2="1696" y1="178" y2="178"/>
+<circle class="b2 dot" cx="10" cy="178" r="6"/>
+<text class="bl" x="22" y="183">Agent-led</text>
+<line class="sl" x1="142" x2="1696" y1="144" y2="144"/>
+<circle class="b3 dot" cx="10" cy="144" r="6"/>
+<text class="bl" x="22" y="149">Shared</text>
+<line class="sl" x1="142" x2="1696" y1="110" y2="110"/>
+<circle class="b4 dot" cx="10" cy="110" r="6"/>
+<text class="bl" x="22" y="115">Person-led</text>
+<line class="sl" x1="142" x2="1696" y1="76" y2="76"/>
+<circle class="b5 dot" cx="10" cy="76" r="6"/>
+<text class="bl" x="22" y="81">Human judgment</text>
+<rect class="col" x="150" y="56" width="116" height="176" rx="6"/>
+<text class="sn" x="152" y="24">01</text>
+<a href="#sense"><text class="st" x="152" y="44">Sense</text></a>
+<polyline class="trace" points="166,212 185,178 204,178 223,110 242,76"/>
+<a href="#a-1-1"><circle class="b1 nt" cx="166" cy="212" r="7.5"><title>1.1 Watch outcomes and signals: Runs itself</title></circle></a>
+<a href="#a-1-2"><circle class="b2 nt" cx="185" cy="178" r="7.5"><title>1.2 Synthesize the customer&#x27;s voice: Agent-led</title></circle></a>
+<a href="#a-1-3"><circle class="b2 nt" cx="204" cy="178" r="7.5"><title>1.3 Scan the market and the rulebook: Agent-led</title></circle></a>
+<a href="#a-1-4"><circle class="b4 nt" cx="223" cy="110" r="7.5"><title>1.4 Spend time with customers firsthand: Person-led</title></circle></a>
+<a href="#a-1-5"><circle class="b5 nt" cx="242" cy="76" r="7.5"><title>1.5 Choose which problems deserve a bet: Human judgment</title></circle></a>
+<rect class="col" x="278" y="56" width="116" height="176" rx="6"/>
+<text class="sn" x="280" y="24">02</text>
+<a href="#investigate"><text class="st" x="280" y="44">Investigate</text></a>
+<polyline class="trace" points="294,178 313,212 332,144 351,110 370,178"/>
+<a href="#a-2-1"><circle class="b2 nt" cx="294" cy="178" r="7.5"><title>2.1 Lay out competing explanations: Agent-led</title></circle></a>
+<a href="#a-2-2"><circle class="b1 nt" cx="313" cy="212" r="7.5"><title>2.2 Check what the organization already knows: Runs itself</title></circle></a>
+<a href="#a-2-3"><circle class="b3 nt" cx="332" cy="144" r="7.5"><title>2.3 Run structured interviews at scale: Shared</title></circle></a>
+<a href="#a-2-4"><circle class="b4 nt" cx="351" cy="110" r="7.5"><title>2.4 Go deep with a few customers: Person-led</title></circle></a>
+<a href="#a-2-5"><circle class="b2 nt" cx="370" cy="178" r="7.5"><title>2.5 Size the opportunity: Agent-led</title></circle></a>
+<rect class="col" x="406" y="56" width="116" height="176" rx="6"/>
+<text class="sn" x="408" y="24">03</text>
+<a href="#frame"><text class="st" x="408" y="44">Frame</text></a>
+<polyline class="trace" points="422,76 441,110 460,212 479,144 498,144"/>
+<a href="#a-3-1"><circle class="b5 nt" cx="422" cy="76" r="7.5"><title>3.1 Form the hypothesis: Human judgment</title></circle></a>
+<a href="#a-3-2"><circle class="b4 nt" cx="441" cy="110" r="7.5"><title>3.2 Write the statement of intent: Person-led</title></circle></a>
+<a href="#a-3-3"><circle class="b1 nt" cx="460" cy="212" r="7.5"><title>3.3 Attach the standing rules: Runs itself</title></circle></a>
+<a href="#a-3-4"><circle class="b3 nt" cx="479" cy="144" r="7.5"><title>3.4 Classify the change by risk: Shared</title></circle></a>
+<a href="#a-3-5"><circle class="b3 nt" cx="498" cy="144" r="7.5"><title>3.5 Define success and guardrails: Shared</title></circle></a>
+<rect class="col" x="534" y="56" width="154" height="176" rx="6"/>
+<text class="sn" x="536" y="24">04</text>
+<a href="#shape"><text class="st" x="536" y="44">Shape</text></a>
+<polyline class="trace" points="550,110 569,212 588,178 607,144 626,178 645,110 664,144"/>
+<a href="#a-4-1"><circle class="b4 nt" cx="550" cy="110" r="7.5"><title>4.1 Choose which answers to explore: Person-led</title></circle></a>
+<a href="#a-4-2"><circle class="b1 nt" cx="569" cy="212" r="7.5"><title>4.2 Build working prototypes: Runs itself</title></circle></a>
+<a href="#a-4-3"><circle class="b2 nt" cx="588" cy="178" r="7.5"><title>4.3 Replay history and model the money: Agent-led</title></circle></a>
+<a href="#a-4-4"><circle class="b3 nt" cx="607" cy="144" r="7.5"><title>4.4 Screen with simulated customers: Shared</title></circle></a>
+<a href="#a-4-5"><circle class="b2 nt" cx="626" cy="178" r="7.5"><title>4.5 Argue the other side: Agent-led</title></circle></a>
+<a href="#a-4-6"><circle class="b4 nt" cx="645" cy="110" r="7.5"><title>4.6 Test with customers and colleagues: Person-led</title></circle></a>
+<a href="#a-4-7"><circle class="b3 nt" cx="664" cy="144" r="7.5"><title>4.7 Sound out risk, legal and platform owners early: Shared</title></circle></a>
+<rect class="col" x="700" y="56" width="116" height="176" rx="6"/>
+<text class="sn" x="702" y="24">05</text>
+<a href="#decide"><text class="st" x="702" y="44">Decide</text></a>
+<polyline class="trace" points="716,212 735,76 754,110 773,212 792,110"/>
+<a href="#a-5-1"><circle class="b1 nt" cx="716" cy="212" r="7.5"><title>5.1 Assemble the decision brief: Runs itself</title></circle></a>
+<a href="#a-5-2"><circle class="b5 nt" cx="735" cy="76" r="7.5"><title>5.2 Make the call: Human judgment</title></circle></a>
+<a href="#a-5-3"><circle class="b4 nt" cx="754" cy="110" r="7.5"><title>5.3 Fund in stages and rank the portfolio: Person-led</title></circle></a>
+<a href="#a-5-4"><circle class="b1 nt" cx="773" cy="212" r="7.5"><title>5.4 Record the decision: Runs itself</title></circle></a>
+<a href="#a-5-5"><circle class="b4 nt" cx="792" cy="110" r="7.5"><title>5.5 Bring sponsors and neighbors along: Person-led</title></circle></a>
+<rect class="col" x="828" y="56" width="173" height="176" rx="6"/>
+<text class="sn" x="830" y="24">06</text>
+<a href="#design"><text class="st" x="830" y="44">Design</text></a>
+<polyline class="trace" points="844,178 863,110 882,178 901,144 920,178 939,76 958,178 977,144"/>
+<a href="#a-6-1"><circle class="b2 nt" cx="844" cy="178" r="7.5"><title>6.1 Draft the solution design: Agent-led</title></circle></a>
+<a href="#a-6-2"><circle class="b4 nt" cx="863" cy="110" r="7.5"><title>6.2 Settle the design trade-offs: Person-led</title></circle></a>
+<a href="#a-6-3"><circle class="b2 nt" cx="882" cy="178" r="7.5"><title>6.3 Discover and map dependencies: Agent-led</title></circle></a>
+<a href="#a-6-4"><circle class="b3 nt" cx="901" cy="144" r="7.5"><title>6.4 Ask each owner the smallest question: Shared</title></circle></a>
+<a href="#a-6-5"><circle class="b2 nt" cx="920" cy="178" r="7.5"><title>6.5 Onboard to platforms: Agent-led</title></circle></a>
+<a href="#a-6-6"><circle class="b5 nt" cx="939" cy="76" r="7.5"><title>6.6 Trade priorities with other product lines: Human judgment</title></circle></a>
+<a href="#a-6-7"><circle class="b2 nt" cx="958" cy="178" r="7.5"><title>6.7 Sequence against real calendars: Agent-led</title></circle></a>
+<a href="#a-6-8"><circle class="b3 nt" cx="977" cy="144" r="7.5"><title>6.8 Vet new vendors and data flows: Shared</title></circle></a>
+<rect class="col" x="1013" y="56" width="135" height="176" rx="6"/>
+<text class="sn" x="1015" y="24">07</text>
+<a href="#build"><text class="st" x="1015" y="44">Build</text></a>
+<polyline class="trace" points="1029,212 1048,144 1067,178 1086,110 1105,212 1124,144"/>
+<a href="#a-7-1"><circle class="b1 nt" cx="1029" cy="212" r="7.5"><title>7.1 Write production code and tests: Runs itself</title></circle></a>
+<a href="#a-7-2"><circle class="b3 nt" cx="1048" cy="144" r="7.5"><title>7.2 Review the design and high-risk code: Shared</title></circle></a>
+<a href="#a-7-3"><circle class="b2 nt" cx="1067" cy="178" r="7.5"><title>7.3 Change shared platforms from the outside: Agent-led</title></circle></a>
+<a href="#a-7-4"><circle class="b4 nt" cx="1086" cy="110" r="7.5"><title>7.4 Hold the experience to a quality bar: Person-led</title></circle></a>
+<a href="#a-7-5"><circle class="b1 nt" cx="1105" cy="212" r="7.5"><title>7.5 Instrument for measurement: Runs itself</title></circle></a>
+<a href="#a-7-6"><circle class="b3 nt" cx="1124" cy="144" r="7.5"><title>7.6 Write graded tests for AI features: Shared</title></circle></a>
+<rect class="col" x="1160" y="56" width="135" height="176" rx="6"/>
+<text class="sn" x="1162" y="24">08</text>
+<a href="#verify"><text class="st" x="1162" y="44">Verify</text></a>
+<polyline class="trace" points="1176,212 1195,178 1214,144 1233,76 1252,110 1271,76"/>
+<a href="#a-8-1"><circle class="b1 nt" cx="1176" cy="212" r="7.5"><title>8.1 Run independent checks: Runs itself</title></circle></a>
+<a href="#a-8-2"><circle class="b2 nt" cx="1195" cy="178" r="7.5"><title>8.2 Assemble the evidence the rules require: Agent-led</title></circle></a>
+<a href="#a-8-3"><circle class="b3 nt" cx="1214" cy="144" r="7.5"><title>8.3 Review for compliance and legal: Shared</title></circle></a>
+<a href="#a-8-4"><circle class="b5 nt" cx="1233" cy="76" r="7.5"><title>8.4 Interpret the unclear rules: Human judgment</title></circle></a>
+<a href="#a-8-5"><circle class="b4 nt" cx="1252" cy="110" r="7.5"><title>8.5 Validate models independently: Person-led</title></circle></a>
+<a href="#a-8-6"><circle class="b5 nt" cx="1271" cy="76" r="7.5"><title>8.6 Approve a new or significantly changed product: Human judgment</title></circle></a>
+<rect class="col" x="1307" y="56" width="173" height="176" rx="6"/>
+<text class="sn" x="1309" y="24">09</text>
+<a href="#release"><text class="st" x="1309" y="44">Release</text></a>
+<polyline class="trace" points="1323,212 1342,110 1361,212 1380,144 1399,178 1418,110 1437,144 1456,178"/>
+<a href="#a-9-1"><circle class="b1 nt" cx="1323" cy="212" r="7.5"><title>9.1 Ship small, reversible changes: Runs itself</title></circle></a>
+<a href="#a-9-2"><circle class="b4 nt" cx="1342" cy="110" r="7.5"><title>9.2 Set bounded live tests for higher stakes: Person-led</title></circle></a>
+<a href="#a-9-3"><circle class="b1 nt" cx="1361" cy="212" r="7.5"><title>9.3 Roll out in steps, roll back on a breach: Runs itself</title></circle></a>
+<a href="#a-9-4"><circle class="b3 nt" cx="1380" cy="144" r="7.5"><title>9.4 Confirm operational readiness: Shared</title></circle></a>
+<a href="#a-9-5"><circle class="b2 nt" cx="1399" cy="178" r="7.5"><title>9.5 Ready support and the frontline: Agent-led</title></circle></a>
+<a href="#a-9-6"><circle class="b4 nt" cx="1418" cy="110" r="7.5"><title>9.6 Position the launch: Person-led</title></circle></a>
+<a href="#a-9-7"><circle class="b3 nt" cx="1437" cy="144" r="7.5"><title>9.7 Notify customers and regulators: Shared</title></circle></a>
+<a href="#a-9-8"><circle class="b2 nt" cx="1456" cy="178" r="7.5"><title>9.8 Coordinate the launch: Agent-led</title></circle></a>
+<rect class="col" x="1492" y="56" width="192" height="176" rx="6"/>
+<text class="sn" x="1494" y="24">10</text>
+<a href="#learn"><text class="st" x="1494" y="44">Learn</text></a>
+<polyline class="trace" points="1508,178 1527,178 1546,212 1565,178 1584,144 1603,212 1622,178 1641,76 1660,76"/>
+<a href="#a-10-1"><circle class="b2 nt" cx="1508" cy="178" r="7.5"><title>10.1 Read results against the hypothesis: Agent-led</title></circle></a>
+<a href="#a-10-2"><circle class="b2 nt" cx="1527" cy="178" r="7.5"><title>10.2 Watch live changes and respond: Agent-led</title></circle></a>
+<a href="#a-10-3"><circle class="b1 nt" cx="1546" cy="212" r="7.5"><title>10.3 Fix paper cuts: Runs itself</title></circle></a>
+<a href="#a-10-4"><circle class="b2 nt" cx="1565" cy="178" r="7.5"><title>10.4 Learn from support and operations: Agent-led</title></circle></a>
+<a href="#a-10-5"><circle class="b3 nt" cx="1584" cy="144" r="7.5"><title>10.5 Monitor customer outcomes: Shared</title></circle></a>
+<a href="#a-10-6"><circle class="b1 nt" cx="1603" cy="212" r="7.5"><title>10.6 Keep the trail and add to shared knowledge: Runs itself</title></circle></a>
+<a href="#a-10-7"><circle class="b2 nt" cx="1622" cy="178" r="7.5"><title>10.7 Set up the next tests: Agent-led</title></circle></a>
+<a href="#a-10-8"><circle class="b5 nt" cx="1641" cy="76" r="7.5"><title>10.8 Judge what the results mean: Human judgment</title></circle></a>
+<a href="#a-10-9"><circle class="b5 nt" cx="1660" cy="76" r="7.5"><title>10.9 Answer for the outcome: Human judgment</title></circle></a>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<path class="ret" d="M605.0 240 C605.0 270, 464.0 270, 464.0 243" marker-end="url(#ah)"/>
+<path class="ret" d="M752.0 240 C752.0 270, 611.0 270, 611.0 243" marker-end="url(#ah)"/>
+<path class="ret" d="M1074.5 240 C1074.5 270, 914.5 270, 914.5 243" marker-end="url(#ah)"/>
+<path class="ret" d="M1221.5 240 C1221.5 270, 1080.5 270, 1080.5 243" marker-end="url(#ah)"/>
+<path class="ret big" d="M1598.0 240 C1598.0 312, 208.0 312, 208.0 243" marker-end="url(#ah)"/>
+<text class="rl" x="898.0" y="316" text-anchor="middle">what is learned in market opens the next round</text>
+</svg></div>
+<p class="fine">The linear layout is a reading aid. Real product work loops. Shaping cycles through framing, prototyping, and challenge many times before a bet is chosen. Delivery sends work back whenever a check or result exposes a flaw, and market learning opens the next round. Return arrows mark where each loop re-enters.</p>
+</section>
+
+<section aria-labelledby="h-pat">
+<h2 id="h-pat">What the line shows</h2>
+<div class="notes"><div class="note"><h4>Automated work clusters at both ends of most stages</h4><p>Gathering at the start and recording at the end run themselves in most stages: watching signals, checking prior work, attaching rules, assembling briefs and evidence, keeping the trail. The judgment sits in the middle, where someone chooses.</p></div><div class="note"><h4>Enterprise coordination shifts the most</h4><p>Dependencies, platform onboarding, evidence for gates, and launch coordination are mostly agent-led or shared at five years. This is the organizational glue the thesis describes, and the stretch of the line where a large enterprise gains the most time.</p></div><div class="note"><h4>Judgment recurs along the whole line</h4><p>Eight activities, spread across six of the ten stages, remain a person&#x27;s call: choosing the problem, forming the hypothesis, making the bet, trading priorities, interpreting unclear rules, approving a new product, judging results, answering for the outcome.</p></div><div class="note"><h4>Agent-run placements depend on groundwork</h4><p>Agent-run placements assume written knowledge kept current, rules held as data, safe copies of systems to test against, and release limits that risk partners accept. Where that groundwork is missing, an activity sits one or two bands to the right.</p></div></div>
+</section>
+
+<section class="line" aria-labelledby="h-line">
+<div class="linehead"><h2 id="h-line">Stage by stage</h2>
+<button type="button" id="toggle-all" class="ghost" aria-pressed="false">Open all details</button></div>
+<section class="stage" id="sense">
+<div class="shead"><span class="snum">01</span><h3>Sense</h3>
+<p class="goal">Find problems worth solving</p><div class="dist" role="img" aria-label="5 activities: 1 runs itself, 2 agent-led, 1 person-led, 1 human judgment"><span class="b1" style="flex:1" title="Runs itself: 1"></span><span class="b2" style="flex:2" title="Agent-led: 2"></span><span class="b4" style="flex:1" title="Person-led: 1"></span><span class="b5" style="flex:1" title="Human judgment: 1"></span></div>
+<p class="move">Move in the product system: Sense</p></div>
+<div class="acts"><article class="act" id="a-1-1" data-band="1">
+<header><span class="aid">1.1</span><h4>Watch outcomes and signals</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents watch product outcomes, operational telemetry, complaints, and support contacts around the clock, surfacing shortfalls and opportunities on their own.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Monitoring is high-volume, repeatable, and easy to verify against its source. Vendor agents already watch tasks and metrics unprompted. The gap is consented, connected data.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Signal feed; Problem and opportunity briefs linked to sources</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Results, lessons and the trail from the last round of Learn (the loop returns here).</dd></div>
+<div><dt>Needs from other teams</dt><dd>Data platform, operations, support and complaints teams for access; privacy for consent.</dd></div>
+<div><dt>Stakeholders</dt><dd>Data platform, Operations, Support, Privacy</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/servicenow-docs-now-assist-spm-release-notes.md">Now Assist for Strategic Portfolio Management (SPM) release notes</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/spotify-engineering-experiments-with-learning.md">Beyond Winning: Spotify&#x27;s Experiments with Learning Framework</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-1-2" data-band="2">
+<header><span class="aid">1.2</span><h4>Synthesize the customer&#x27;s voice</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents read calls, chats, complaints, reviews, and survey text, cluster and size the themes, and link each summary to the underlying recordings.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Research synthesis is the largest gap between what PMs want from AI and what they use it for (survey of 1,750). People sample the source links because summaries can flatten telling details.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Theme map with counts; Traceable summaries</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The signal feed.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Contact-center and research teams for recordings; legal and privacy for consented use.</dd></div>
+<div><dt>Stakeholders</dt><dd>Support, Research, Privacy, Legal</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lennys-newsletter-ai-tools-overdelivering-results.md">AI tools are overdelivering: results from our large-scale AI productivity…</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/producttalk-customer-interview-analysis-ai.md">Customer Interview Analysis: Where AI Helps and Hurts</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-1-3" data-band="2">
+<header><span class="aid">1.3</span><h4>Scan the market and the rulebook</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents track competitor launches, pricing, terms, market shifts, and upcoming rule changes, flagging what affects each product area.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Gathering and summarizing public sources is routine for agents today; competitive research is among the largest reported time savings (vendor survey). People weigh what matters.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Competitor and market watch; Regulatory horizon notes</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The areas and outcomes each team answers for.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Strategy for market framing; regulatory affairs for the reading of upcoming rules.</dd></div>
+<div><dt>Stakeholders</dt><dd>Strategy, Regulatory affairs, Compliance</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/productboard-ai-in-product-management-report.md">AI in Product Management: What 379 Product Managers Revealed About the New…</a> <span class="ev">vendor claim</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-1-4" data-band="4">
+<header><span class="aid">1.4</span><h4>Spend time with customers firsthand</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Product people spend time with customers, frontline staff, and operations where nuance matters, building empathy and conviction that summaries rarely carry.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Conviction about what hurts comes from being there. Off-the-shelf LLM interviewers acknowledge often and probe little; 4.9% of their turns were deepening probes. Agents prepare and record.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Field notes; Interview snapshots</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Themes that say where to look and whom to meet.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Relationship managers, branch and contact-center leaders for access to customers and staff.</dd></div>
+<div><dt>Stakeholders</dt><dd>Frontline teams, Relationship managers, Operations</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-interviewbot-mllm-led-interviews.md">When the Interviewer Is a Bot: Behavior, Breakdowns, and Trust in MLLM-Led…</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/producttalk-generative-ai-discovery.md">Don&#x27;t Use Generative AI to Replace Discovery with Real Humans</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-1-5" data-band="5">
+<header><span class="aid">1.5</span><h4>Choose which problems deserve a bet</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person who answers for an outcome picks the few problems worth a bet from the many surfaced, weighing customer pain, strategy, timing, and what the organization can carry.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Choosing is already the scarce skill, and accountability is staying with people as regulators firm it up. Agents rank and argue the options; the choice expresses strategy and values.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>A short list of problems, with reasons for those left out</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Briefs, themes, market notes and firsthand conviction.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Leadership for strategy and appetite; neighboring product lines for overlap.</dd></div>
+<div><dt>Stakeholders</dt><dd>Area leadership, Other product lines, Strategy</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fsb-sound-practices-responsible-ai-adoption-2026.md">Sound Practices for Responsible Adoption of Artificial Intelligence in…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-sherif-mansour-first-principles-pm.md">First principles: What it takes to be a great product manager in the AI…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article></div></section><section class="stage" id="investigate">
+<div class="shead"><span class="snum">02</span><h3>Investigate</h3>
+<p class="goal">Find out why</p><div class="dist" role="img" aria-label="5 activities: 1 runs itself, 2 agent-led, 1 shared, 1 person-led"><span class="b1" style="flex:1" title="Runs itself: 1"></span><span class="b2" style="flex:2" title="Agent-led: 2"></span><span class="b3" style="flex:1" title="Shared: 1"></span><span class="b4" style="flex:1" title="Person-led: 1"></span></div>
+<p class="move">Move in the product system: Investigate</p></div>
+<div class="acts"><article class="act" id="a-2-1" data-band="2">
+<header><span class="aid">2.1</span><h4>Lay out competing explanations</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents query product, operational, and financial data to build competing explanations for a problem, showing evidence for and against each and what would distinguish them.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Breadth analysis over existing data is fast, repeatable, and verifiable against the underlying queries. A person picks which explanation to pursue. Placement is inference from the system&#x27;s moves.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Explanations with evidence for and against; Open questions</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>A chosen problem.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Analytics for agreed metric definitions; data owners for access.</dd></div>
+<div><dt>Stakeholders</dt><dd>Analytics, Data owners, Finance</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-2-2" data-band="1">
+<header><span class="aid">2.2</span><h4>Check what the organization already knows</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents search prior experiments, decision records, past failures, and known constraints, answering &quot;have we tried this?&quot; and &quot;can we already do this?&quot; in seconds.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Wherever records exist, this is the best-evidenced shift in the research. Stripe and Ramp run company-wide knowledge agents. The limit is how much is written down and kept current.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Prior-work digest; Known constraints and workarounds</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The trail and shared knowledge kept by earlier rounds.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Platform teams and their steward agents for a current account of what exists.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform teams, Architecture, Knowledge owners</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/stripe-meet-knowledge-ai-platform.md">Meet Stripe&#x27;s Knowledge AI Platform</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/x-eglyman-introducing-glass-learn-things-once.md">Introducing Glass: Learn Things Once.</a> <span class="ev">vendor claim</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-2-3" data-band="3">
+<header><span class="aid">2.3</span><h4>Run structured interviews at scale</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents recruit consented customers, run structured interviews and surveys in volume, link each answer to its recording, and suggest who a person should meet.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Agent interviewers scale breadth, yet today they probe weakly and stack questions. The trajectory favors agents for structured questions; people design the study and read the outliers.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Interview corpus; Coded answers linked to recordings</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Explanations to test and the segments they concern.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Privacy and legal for consent and contact rules; research operations for panels.</dd></div>
+<div><dt>Stakeholders</dt><dd>Privacy, Legal, Research operations</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-interviewbot-mllm-led-interviews.md">When the Interviewer Is a Bot: Behavior, Breakdowns, and Trust in MLLM-Led…</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-2-4" data-band="4">
+<header><span class="aid">2.4</span><h4>Go deep with a few customers</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>A person interviews and observes a handful of customers on ambiguous questions such as motives, workarounds, trust, and the moment something goes wrong.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Depth depends on follow-up, rapport, and noticing what goes unsaid. Agents prepare guides, transcribe, and compare notes, buying the person more time in the room.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Depth-interview notes; A sharper account of the problem</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Agent interviews that show where the answers get interesting.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Frontline teams for introductions; privacy for consent.</dd></div>
+<div><dt>Stakeholders</dt><dd>Frontline teams, Privacy</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/producttalk-generative-ai-discovery.md">Don&#x27;t Use Generative AI to Replace Discovery with Real Humans</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-rob-snyder-power-of-pull.md">An 86-minute guide to finding PMF | Rob Snyder (Author, The Power of Pull)</a> <span class="ev">anecdote</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-2-5" data-band="2">
+<header><span class="aid">2.5</span><h4>Size the opportunity</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents estimate how many customers are affected, the money and risk at stake, and the trend, using agreed definitions and showing their work.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Sizing is arithmetic over data with a visible method, so it is easy to verify. The assumptions are a person&#x27;s to accept. Placement is inference; the library has no direct measure.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Sizing with stated assumptions; Cost of doing nothing</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The explanation the team believes.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Finance for agreed definitions of the measures that matter.</dd></div>
+<div><dt>Stakeholders</dt><dd>Finance, Analytics</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article></div></section><section class="stage" id="frame">
+<div class="shead"><span class="snum">03</span><h3>Frame</h3>
+<p class="goal">State the belief and the intent</p><div class="dist" role="img" aria-label="5 activities: 1 runs itself, 2 shared, 1 person-led, 1 human judgment"><span class="b1" style="flex:1" title="Runs itself: 1"></span><span class="b3" style="flex:2" title="Shared: 2"></span><span class="b4" style="flex:1" title="Person-led: 1"></span><span class="b5" style="flex:1" title="Human judgment: 1"></span></div>
+<p class="move">Move in the product system: Hypothesize</p></div>
+<div class="acts"><article class="act" id="a-3-1" data-band="5">
+<header><span class="aid">3.1</span><h4>Form the hypothesis</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>A person states a belief about the problem and its answer, specifying what will change, for whom, and why this answer now.</p>
+<p class="why"><span class="lbl">Why it sits here</span>The thesis places human leverage in deciding which problems matter and inventing bold answers. Agents sharpen wording and supply counterexamples; the conviction is the person&#x27;s.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>A hypothesis in a few sentences</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>A sharp account of the problem and its size.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Colleagues in design, engineering and operations as sparring partners.</dd></div>
+<div><dt>Stakeholders</dt><dd>Design, Engineering, Operations</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-ambrosino-codex-product-work.md">OpenAI Codex lead on the new shape of product work | Andrew Ambrosino</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-sherif-mansour-first-principles-pm.md">First principles: What it takes to be a great product manager in the AI…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-3-2" data-band="4">
+<header><span class="aid">3.2</span><h4>Write the statement of intent</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person writes a short statement of intent covering the change, the outcome it should move, the accepted risk, what would prove it wrong, and the trade-offs.</p>
+<p class="why"><span class="lbl">Why it sits here</span>It stays short because agents supply the standing rules. An agent can interview the author and draft; outcome, risk, and trade-offs are commitments only a person can make.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Statement of intent</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The hypothesis and the evidence behind it.</dd></div>
+<div><dt>Needs from other teams</dt><dd>The person who answers for the area, for appetite on risk.</dd></div>
+<div><dt>Stakeholders</dt><dd>Area owner, Risk partner</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/uber-ai-prototyping.md">AI Prototyping Is Changing How We Build Products at Uber</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-3-3" data-band="1">
+<header><span class="aid">3.3</span><h4>Attach the standing rules</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents attach the standards, policies, and regulatory obligations that apply to the change on day one, along with their sources, so nobody restates them by hand.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Lookup against rules held as data is deterministic work, and a product-counsel plugin already walks obligations by category. The record of obligations will stay incomplete for a long time.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Applicable obligations, linked to their sources</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>A statement of intent precise enough to classify.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Compliance, legal, architecture and security, who own the rules and interpret unclear ones.</dd></div>
+<div><dt>Stakeholders</dt><dd>Compliance, Legal, Architecture, Security</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/ey-how-regulatory-inventories-deliver-more-value.md">How regulatory inventories can deliver more value</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/github-anthropics-claude-for-legal.md">anthropics/claude-for-legal: A suite of plugins for legal workflows…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-fg22-5-consumer-duty-guidance.md">FG22/5 Final non-Handbook Guidance for firms on the Consumer Duty</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-3-4" data-band="3">
+<header><span class="aid">3.4</span><h4>Classify the change by risk</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents triage whether the change is new or a material modification and which reviews it will need; compliance and risk partners confirm the unclear cases.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Regulators ask firms for practical criteria for &quot;new&quot; and &quot;significant,&quot; and to review fully when unsure. Agents can apply those criteria; edge calls belong to specialists.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Risk classification; Review path</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The statement of intent and its obligations.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Compliance and risk for the criteria and the edge cases.</dd></div>
+<div><dt>Stakeholders</dt><dd>Compliance, Risk</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/finra-ntm-05-26-reviewing-new-products.md">NASD Notice to Members 05-26: Recommended Best Practices for Reviewing New…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-fg22-5-consumer-duty-guidance.md">FG22/5 Final non-Handbook Guidance for firms on the Consumer Duty</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-3-5" data-band="3">
+<header><span class="aid">3.5</span><h4>Define success and guardrails</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents propose outcome measures, guardrail metrics, and customer-group splits from agreed definitions; the person chooses what success and harm mean for this bet.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Measures and instrumentation plans are draftable. The UK regulator warns that conversion is a poor proxy for customer outcomes, so what counts as a good outcome is a judgment.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Success measures; Guardrails and stopping rules</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The outcome named in the statement of intent.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Analytics and finance for definitions; compliance for customer-outcome measures.</dd></div>
+<div><dt>Stakeholders</dt><dd>Analytics, Finance, Compliance</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-outcomes-monitoring-good-practice-2026.md">Outcomes monitoring: good practice and areas for improvement</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article></div></section><section class="stage" id="shape">
+<div class="shead"><span class="snum">04</span><h3>Shape</h3>
+<p class="goal">Make it concrete, then attack it</p><div class="dist" role="img" aria-label="7 activities: 1 runs itself, 2 agent-led, 2 shared, 2 person-led"><span class="b1" style="flex:1" title="Runs itself: 1"></span><span class="b2" style="flex:2" title="Agent-led: 2"></span><span class="b3" style="flex:2" title="Shared: 2"></span><span class="b4" style="flex:2" title="Person-led: 2"></span></div>
+<p class="move">Move in the product system: Prototype · Challenge</p></div>
+<div class="acts"><article class="act" id="a-4-1" data-band="4">
+<header><span class="aid">4.1</span><h4>Choose which answers to explore</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person decides which candidate answers are worth building and sets in advance what would stop each one.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Cheap prototypes multiply options, and more candidates mean more choosing. Taste and a stopping rule set in advance keep the slate honest. Agents suggest variants.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>A slate of candidates; A stopping rule for each</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The statement of intent.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Design and engineering for what is plausible.</dd></div>
+<div><dt>Stakeholders</dt><dd>Design, Engineering</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-mark-pincus-proven-better-new.md">The hidden pattern behind successful products | Mark Pincus (Founder of Zynga)</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-2" data-band="1">
+<header><span class="aid">4.2</span><h4>Build working prototypes</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents turn an idea into a working version within hours, per channel, using design-system packs and safe copies of real systems.</p>
+<p class="why"><span class="lbl">Why it sits here</span>This is the fastest-moving shift in the evidence. At Stripe, 3,000 people made 12,000 prototypes (first-party). Mobile-first and safety-critical flows still lag.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Working prototypes per channel</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The slate of candidates.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Channel and platform teams for design-system packs and safe copies of their systems.</dd></div>
+<div><dt>Stakeholders</dt><dd>Channel teams, Platform teams, Design system owners</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/stripe-harbor-ai-prototyping.md">Harbor: Stripe&#x27;s AI-assisted prototyping tool</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/uber-ai-prototyping.md">AI Prototyping Is Changing How We Build Products at Uber</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-3" data-band="2">
+<header><span class="aid">4.3</span><h4>Replay history and model the money</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents replay real traffic and transactions against a candidate and model its economics and operational load before any customer sees it.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Traffic replay is proven for system logic at a card network (first-party). Running it is mechanical once safe replay exists; people read the surprises.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Replay results; Economic and operational model</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Prototypes and success measures.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Platform and data teams for replayable history; finance and treasury for cost assumptions.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform teams, Finance, Treasury, Operations</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/americanexpress-io-migrating-the-payments-network-twice.md">Migrating the payments network, twice</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-4" data-band="3">
+<header><span class="aid">4.4</span><h4>Screen with simulated customers</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents test candidates on simulated customer panels to thin a slate, calibrating results against real responses before anyone relies on them.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Simulated panels are biased and too alike, and improve only when corrected against real people. They can thin a slate; settling it takes real customers. How far to trust them is open.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Screening results with stated limits</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Candidates and real interview data to calibrate against.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Research for calibration data.</dd></div>
+<div><dt>Stakeholders</dt><dd>Research, Analytics</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-2609-13148-when-can-you-trust-synthetic-users.md">When Can You Trust Your Synthetic Users? Diagnostics and Corrections for…</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/nngroup-synthetic-users.md">Synthetic Users: If, When, and How to Use AI-Generated &#x27;Research&#x27;</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-5" data-band="2">
+<header><span class="aid">4.5</span><h4>Argue the other side</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>A challenge agent builds the strongest case against the hypothesis, tests for bias such as selection effects, and names the evidence that would settle it.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Challenge on request is cheap and tireless for agents. Whether to act on it rests with the person. Placement is inference from the system description.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>The case against; Tests that would settle it</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The hypothesis and the evidence so far.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Colleagues who bring objections from experience.</dd></div>
+<div><dt>Stakeholders</dt><dd>Peers, Risk partner</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-6" data-band="4">
+<header><span class="aid">4.6</span><h4>Test with customers and colleagues</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>People put prototypes in front of real customers, frontline staff, and peers, and watch how they use them.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Reaction to a real thing is the evidence simulation lacks. Agents schedule, record, and summarize sessions; reading hesitation and delight is a person&#x27;s craft.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Session recordings; What changed in the hypothesis</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Working prototypes.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Frontline teams and research operations for participants.</dd></div>
+<div><dt>Stakeholders</dt><dd>Frontline teams, Research operations</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/uber-ai-prototyping.md">AI Prototyping Is Changing How We Build Products at Uber</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/producttalk-generative-ai-discovery.md">Don&#x27;t Use Generative AI to Replace Discovery with Real Humans</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-4-7" data-band="3">
+<header><span class="aid">4.7</span><h4>Sound out risk, legal and platform owners early</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person shares the idea early with risk, compliance, legal, and platform owners; their agents answer routine questions from what is already written down.</p>
+<p class="why"><span class="lbl">Why it sits here</span>FINRA&#x27;s guidance asks for compliance and legal early, ideally embedded. Routine answers come from recorded positions in minutes; novel questions still need the specialist.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Early concerns and conditions; Questions that need a specialist</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>A prototype and a risk classification.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Risk, compliance, legal and platform owners.</dd></div>
+<div><dt>Stakeholders</dt><dd>Risk, Compliance, Legal, Platform owners</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/finra-ntm-05-26-reviewing-new-products.md">NASD Notice to Members 05-26: Recommended Best Practices for Reviewing New…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/github-anthropics-claude-for-legal.md">anthropics/claude-for-legal: A suite of plugins for legal workflows…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><p class="return"><span aria-hidden="true">↩</span> Most ideas go back to Frame, several times <a href="#frame">Go to Frame</a></p></div></section><section class="stage" id="decide">
+<div class="shead"><span class="snum">05</span><h3>Decide</h3>
+<p class="goal">Commit, stop, or go another round</p><div class="dist" role="img" aria-label="5 activities: 2 runs itself, 2 person-led, 1 human judgment"><span class="b1" style="flex:2" title="Runs itself: 2"></span><span class="b4" style="flex:2" title="Person-led: 2"></span><span class="b5" style="flex:1" title="Human judgment: 1"></span></div>
+<p class="move">Move in the product system: Decide</p></div>
+<div class="acts"><article class="act" id="a-5-1" data-band="1">
+<header><span class="aid">5.1</span><h4>Assemble the decision brief</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents gather the evidence, options, costs, and open risks into a decision brief linked back to every source.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Briefs and presentations are among the largest AI time savings PMs report today (vendor survey). Assembly from linked evidence is routine and easy to check.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Decision brief</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Everything shaping produced.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Finance for cost figures.</dd></div>
+<div><dt>Stakeholders</dt><dd>Finance, Sponsors</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/productboard-ai-in-product-management-report.md">AI in Product Management: What 379 Product Managers Revealed About the New…</a> <span class="ev">vendor claim</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-5-2" data-band="5">
+<header><span class="aid">5.2</span><h4>Make the call</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>One person holds the thesis and decides whether to commit to the bet, stop it cleanly, or run another round of shaping.</p>
+<p class="why"><span class="lbl">Why it sits here</span>A meta-analysis found that blending people and AI helps least on decision tasks, so the call should sit with one accountable party. For a bet with real stakes, that is a person.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>A decision: commit, stop or continue</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The decision brief and the stopping rules set in Shape.</dd></div>
+<div><dt>Needs from other teams</dt><dd>The person who answers for the outcome, when the stakes call for it.</dd></div>
+<div><dt>Stakeholders</dt><dd>Area owner, Sponsors</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-vaccaro-when-human-ai-combinations-are-useful.md">When combinations of humans and AI are useful: A systematic review and…</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-5-3" data-band="4">
+<header><span class="aid">5.3</span><h4>Fund in stages and rank the portfolio</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Leaders release money in stages as evidence arrives and rank the bet against others; agents keep the portfolio view current and model the trade-offs.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Spotify&#x27;s leaders rank bets every six months, pitched as if to a venture investor (first-party). Ranking trades strategy against capacity. How staged funding meets annual planning is open.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Funding for the next stage; Ranked portfolio</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>A committed bet with evidence.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Finance and portfolio leadership; other product lines competing for the same capacity.</dd></div>
+<div><dt>Stakeholders</dt><dd>Finance, Portfolio leadership, Other product lines</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/colossus-ilb-gustav-soderstrom-how-spotify-thinks.md">Gustav Söderström - How Spotify Thinks [Invest Like the Best, EP.424]</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-5-4" data-band="1">
+<header><span class="aid">5.4</span><h4>Record the decision</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents write the decision record as the call happens, capturing what was chosen or stopped, why, by whom, and the supporting evidence.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Capture as a byproduct of work is the pattern that worked at Stripe, Shopify, and Ramp. Spotify&#x27;s platform already stores each experiment&#x27;s outcome and the reason it ended.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Decision record</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The decision and its brief.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Nobody, when the decision happens where agents can see it.</dd></div>
+<div><dt>Stakeholders</dt><dd>Audit, Future teams</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/spotify-engineering-experiments-with-learning.md">Beyond Winning: Spotify&#x27;s Experiments with Learning Framework</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/x-tobi-learning-on-the-shop-floor.md">Learning on the Shop floor</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-5-5" data-band="4">
+<header><span class="aid">5.5</span><h4>Bring sponsors and neighbors along</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person wins support from sponsors and the product lines the bet touches; agents tailor the updates and keep everyone&#x27;s view of status current.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Updates and status are fetch-and-carry that agents absorb. Persuasion, trading priorities, and trust between leaders run on relationships, which change slowly.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Sponsor commitments; Stakeholder updates</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The decision record.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Sponsors, neighboring product lines and shared-service leaders.</dd></div>
+<div><dt>Stakeholders</dt><dd>Sponsors, Other product lines, Shared services</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/zalando-pmo-typical-day-program-manager.md">How a Typical Day of Program Manager Looks Like</a> <span class="ev">anecdote</span></li></ul></dd></div></dl>
+</details></article><p class="return"><span aria-hidden="true">↩</span> &quot;Another round&quot; returns to Shape <a href="#shape">Go to Shape</a></p></div></section><section class="stage" id="design">
+<div class="shead"><span class="snum">06</span><h3>Design</h3>
+<p class="goal">Fit the change into the enterprise</p><div class="dist" role="img" aria-label="8 activities: 4 agent-led, 2 shared, 1 person-led, 1 human judgment"><span class="b2" style="flex:4" title="Agent-led: 4"></span><span class="b3" style="flex:2" title="Shared: 2"></span><span class="b4" style="flex:1" title="Person-led: 1"></span><span class="b5" style="flex:1" title="Human judgment: 1"></span></div>
+<p class="move">Move in the product system: Design</p></div>
+<div class="acts"><article class="act" id="a-6-1" data-band="2">
+<header><span class="aid">6.1</span><h4>Draft the solution design</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Steward agents draft how the change fits existing platforms, covering connections, alternatives considered, and trade-offs to settle.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Stewards hold a current account of their area, so drafting the fit falls to them. No truth in the thesis yet covers engineering attention here; this placement is inference.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Solution design (draft)</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The statement of intent, obligations and prototypes.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Each affected platform&#x27;s steward agent and its current account of the platform.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform teams, Architecture, Security</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-2" data-band="4">
+<header><span class="aid">6.2</span><h4>Settle the design trade-offs</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Engineers, designers, and the person carrying the idea settle the trade-offs the draft exposes, balancing cost against speed, reuse against fit, and risk against reach.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Trade-offs that turn on facts can be settled between stewards. Those that turn on risk appetite, quality, or strategy need the people who answer for the outcome. Inference from the system description.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Solution design (settled); Trade-off decisions</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The drafted solution design.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Architecture and platform owners for the consequential choices.</dd></div>
+<div><dt>Stakeholders</dt><dd>Engineering, Design, Architecture, Platform owners</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-3" data-band="2">
+<header><span class="aid">6.3</span><h4>Discover and map dependencies</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>A dependency agent finds what the change needs from teams it does not control, covering systems, data, gates, approvers, vendors, calendars, and unwritten knowledge.</p>
+<p class="why"><span class="lbl">Why it sits here</span>No shipped product finds undeclared dependencies today. Research detects links well and types them poorly (F1 0.95 against 0.64). The trajectory is strong; owners verify the map.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Dependency map with a source for each edge; A &quot;could not find&quot; list</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The solution design.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Owners of each depended-on system, to verify their part of the map.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform owners, Data owners, Vendors, Governance gates</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-luders-automated-detection-typed-links.md">Automated Detection of Typed Links in Issue Trackers</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-tkalich-critical-dependencies-cse.md">Identifying Critical Dependencies in Large-Scale Continuous Software…</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-4" data-band="3">
+<header><span class="aid">6.4</span><h4>Ask each owner the smallest question</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The agent drafts a precise ask for each owner and tracks the answer; an owner&#x27;s steward answers routine asks, and people handle the contested ones.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Targeted asks work; a randomized trial cut overdue resolution time by 60%. Untargeted bot volume lands as noise. Agents settling asks between themselves has no proven production case.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Asks and answers, recorded once</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The dependency map.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Every owner on the map, or their steward agent.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform owners, Support functions, External parties</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-maddila-nudge-overdue-pull-requests.md">Nudge: Accelerating Overdue Pull Requests Towards Completion</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-wessel-dont-disturb-me-bots.md">Don&#x27;t Disturb Me: Challenges of Interacting with Software Bots on Open…</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-5" data-band="2">
+<header><span class="aid">6.5</span><h4>Onboard to platforms</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents translate the change into each platform&#x27;s intake, submit it, collect access, environments, data agreements, and assurance evidence, and track the queue.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Intake as a schema is the most legible rung of platform onboarding. The thesis expects months to become days; no public case exists yet at a bank or insurer.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Intake submissions; Access and data agreements</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Answers from owners.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Platform teams for published intake, lead times and an identity agents can act under.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform teams, Identity and access, Data governance</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/nhs-england-nrl-onboarding-guidance.md">Onboarding to the National Record Locator (NRL) v3.0</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-6" data-band="5">
+<header><span class="aid">6.6</span><h4>Trade priorities with other product lines</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>When a change needs another team&#x27;s capacity or roadmap slot, the people who answer for each area trade priorities and agree on who moves.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Evidence points to platforms publishing terms and agents matching needs against them, with people deciding exceptions. Capacity trades express strategy, so they stay with accountable people.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Agreed priorities and dates</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The dependency map and the funding decision.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Leaders of the other product lines and platforms.</dd></div>
+<div><dt>Stakeholders</dt><dd>Other product lines, Platform owners, Portfolio leadership</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/dora-accelerate-state-of-devops-2024.md">DORA Report 2024 (Accelerate State of DevOps)</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-7" data-band="2">
+<header><span class="aid">6.7</span><h4>Sequence against real calendars</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents line the work up against release calendars, freeze windows, vendor dates, and gate lead times, replanning when something moves.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Scheduling against known dates is mechanical. Calendars and lead times are rarely data today, and a precise plan built on guessed lead times misleads until they are measured.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Sequenced plan; Measured lead times per gate</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Answers and onboarding status.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Release management and each gate for calendars and lead times.</dd></div>
+<div><dt>Stakeholders</dt><dd>Release management, Vendors, Governance gates</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/servicenow-docs-now-assist-spm-release-notes.md">Now Assist for Strategic Portfolio Management (SPM) release notes</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-6-8" data-band="3">
+<header><span class="aid">6.8</span><h4>Vet new vendors and data flows</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>When a change brings a new vendor or data flow, agents assemble the due-diligence pack and the contract register entry; procurement, legal, and risk decide.</p>
+<p class="why"><span class="lbl">Why it sits here</span>EU rules make the map of third-party dependencies a legal record, and the first machine-readable registers were 6.5% clean. Assembly suits agents; accepting a third party&#x27;s risk is a person&#x27;s call.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Due-diligence pack; Register entry</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The dependency map.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Procurement, legal, third-party risk and information security.</dd></div>
+<div><dt>Stakeholders</dt><dd>Procurement, Legal, Third-party risk, Security</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/eu-dora-regulation-ict-risk-third-party.md">Regulation (EU) 2022/2554 on digital operational resilience for the…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/esas-dora-dry-run-register-of-information.md">DORA Dry Run exercise: summary report (ESA 2024 35)</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fed-fdic-occ-third-party-risk-guidance-2023.md">Interagency Guidance on Third-Party Relationships: Risk Management</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article></div></section><section class="stage" id="build">
+<div class="shead"><span class="snum">07</span><h3>Build</h3>
+<p class="goal">Create the production change</p><div class="dist" role="img" aria-label="6 activities: 2 runs itself, 1 agent-led, 2 shared, 1 person-led"><span class="b1" style="flex:2" title="Runs itself: 2"></span><span class="b2" style="flex:1" title="Agent-led: 1"></span><span class="b3" style="flex:2" title="Shared: 2"></span><span class="b4" style="flex:1" title="Person-led: 1"></span></div>
+<p class="move">Move in the product system: Build</p></div>
+<div class="acts"><article class="act" id="a-7-1" data-band="1">
+<header><span class="aid">7.1</span><h4>Write production code and tests</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Coding agents write the production change and its tests from the statement of intent and the solution design.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Coding is already scaling, with Stripe&#x27;s agents shipping about 1,300 pull requests a week (first-party). This part of the line is furthest along.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Production change; Tests</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Statement of intent and settled solution design.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Platform teams for environments and paved paths.</dd></div>
+<div><dt>Stakeholders</dt><dd>Engineering, Platform teams</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/howiai-stripe-minions-kaliski.md">Stripe&#x27;s AI minions ship 1,300 PRs weekly from a Slack emoji | Steve…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/ai-engineer-uber-software-factory-building-blocks.md">Building Blocks for Uber&#x27;s Software Factory (Agentic SDLC at Uber)</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-7-2" data-band="3">
+<header><span class="aid">7.2</span><h4>Review the design and high-risk code</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Engineers review the architecture and the high-risk code paths; agents and deterministic checks review the routine remainder.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Meta&#x27;s risk-stratified automation has reviewed and landed more than 331,000 low-to-medium-risk changes (first-party). The riskiest changes keep human eyes.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Review record; Risk score per change</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The change and its tests.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Security and architecture for the high-risk paths.</dd></div>
+<div><dt>Stakeholders</dt><dd>Engineering, Security, Architecture</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-adams-meta-radar-low-risk-review.md">Automating Low-Risk Code Review at Meta: RADAR, Risk Calibration, and…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-7-3" data-band="2">
+<header><span class="aid">7.3</span><h4>Change shared platforms from the outside</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>A feature team&#x27;s agents propose platform changes as pull requests or well-shaped requests; the platform&#x27;s steward applies them, often after its owner approves.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Independence from the platform team is the platform feature most associated with gains in DORA&#x27;s 2024 survey. Owner approval for consequential changes keeps this agent-led.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Platform change requests; Owner approvals</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The solution design and platform onboarding.</dd></div>
+<div><dt>Needs from other teams</dt><dd>The platform owner and its steward agent.</dd></div>
+<div><dt>Stakeholders</dt><dd>Platform owners, Platform teams</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/dora-accelerate-state-of-devops-2024.md">DORA Report 2024 (Accelerate State of DevOps)</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-7-4" data-band="4">
+<header><span class="aid">7.4</span><h4>Hold the experience to a quality bar</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Designers set and defend experience quality, judging what feels right, what is clear, and what is worthy of the brand. Agents produce variants inside the design system.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Specialist craft still sets the quality bar inside each discipline (Truth 4). Agents make the variants cheap; choosing among them is taste. Placement is inference.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Final designs; Design-system contributions</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Prototypes that survived shaping.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Brand, accessibility and design-system owners.</dd></div>
+<div><dt>Stakeholders</dt><dd>Design, Brand, Accessibility</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/ideas-fin-how-we-design-when-code-writes-itself.md">How we design when the code writes itself</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-7-5" data-band="1">
+<header><span class="aid">7.5</span><h4>Instrument for measurement</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents add the events, metrics, and dashboards required by the success measures, using agreed definitions before the change ships.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Instrumentation follows mechanically from the measures set in Frame and can be verified by test. Placement is inference; no source in the library measures it directly.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Events and metrics; Dashboards</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Success measures and guardrails.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Analytics platform and data governance.</dd></div>
+<div><dt>Stakeholders</dt><dd>Analytics, Data governance</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-7-6" data-band="3">
+<header><span class="aid">7.6</span><h4>Write graded tests for AI features</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>For AI parts of a product, people and agents write graded test cases that define good behavior; agents run them continuously and people read the failures.</p>
+<p class="why"><span class="lbl">Why it sits here</span>AI features are defined by graded cases and watched continuously. Deciding what good looks like needs domain experts, and finding new failure types still starts with people reading outputs.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Graded test cases; Failure taxonomy</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The outcome and the harms named in Frame.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Domain experts; model risk for the standard the tests must meet.</dd></div>
+<div><dt>Stakeholders</dt><dd>Domain experts, Model risk, Engineering</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/anthropic-demystifying-evals-ai-agents.md">Demystifying evals for AI agents</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-newsletter-evals-hamel-shreya.md">Building eval systems that improve your AI product (Lenny&#x27;s Newsletter)</a> <span class="ev">anecdote</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/airbnb-tech-eval-driven-development.md">Eval-driven development: Lessons from evaluating GenAI at scale</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><p class="return"><span aria-hidden="true">↩</span> A flaw in the fit returns to Design <a href="#design">Go to Design</a></p></div></section><section class="stage" id="verify">
+<div class="shead"><span class="snum">08</span><h3>Verify</h3>
+<p class="goal">Prove it is safe and allowed</p><div class="dist" role="img" aria-label="6 activities: 1 runs itself, 1 agent-led, 1 shared, 1 person-led, 2 human judgment"><span class="b1" style="flex:1" title="Runs itself: 1"></span><span class="b2" style="flex:1" title="Agent-led: 1"></span><span class="b3" style="flex:1" title="Shared: 1"></span><span class="b4" style="flex:1" title="Person-led: 1"></span><span class="b5" style="flex:2" title="Human judgment: 2"></span></div>
+<p class="move">Move in the product system: Verify</p></div>
+<div class="acts"><article class="act" id="a-8-1" data-band="1">
+<header><span class="aid">8.1</span><h4>Run independent checks</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Checking agents test the change for function, security, accessibility, and performance, staying separate from the agents that built it.</p>
+<p class="why"><span class="lbl">Why it sits here</span>International supervisors accept agents checking agents when the checker is independent (FSB). Deterministic checks and tests are repeatable and verifiable.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Test and scan results</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The change, its tests and the obligations attached in Frame.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Security and accessibility teams, who own the standards being checked.</dd></div>
+<div><dt>Stakeholders</dt><dd>Security, Accessibility, Quality engineering</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fsb-sound-practices-responsible-ai-adoption-2026.md">Sound Practices for Responsible Adoption of Artificial Intelligence in…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-8-2" data-band="2">
+<header><span class="aid">8.2</span><h4>Assemble the evidence the rules require</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents assemble the control evidence, test results, and trail a gate needs, mapped to each obligation and ready for whoever must attest.</p>
+<p class="why"><span class="lbl">Why it sits here</span>One bank&#x27;s control assurance rose from 2,500 attributes a year to 12,000 a month (first-party, no control group). Good automation makes a gate easier to satisfy and never easier to skip.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Evidence pack mapped to obligations</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Check results and the trail from every earlier stage.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Control owners and internal audit, who define what counts as evidence.</dd></div>
+<div><dt>Stakeholders</dt><dd>Control owners, Internal audit, Compliance</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/itnews-cba-production-more-often-fewer-incidents.md">CBA pushing to production more often, with fewer incidents</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fi-swedbank-change-management-sanction.md">Decision: Remark and administrative fine, Swedbank AB (FI Ref. 22-18430)</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-8-3" data-band="3">
+<header><span class="aid">8.3</span><h4>Review for compliance and legal</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents walk a launch-review framework by category (privacy, regulation, claims, contracts, AI governance), skip what does not apply, and flag what does; counsel rules.</p>
+<p class="why"><span class="lbl">Why it sits here</span>A public product-counsel plugin does this today, calibrated on what blocked past launches. At Stripe, compliance agents pre-fetch the research and a person answers every question.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Review memo; Conditions to meet</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The evidence pack and the risk classification.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Legal, compliance and privacy.</dd></div>
+<div><dt>Stakeholders</dt><dd>Legal, Compliance, Privacy</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/github-anthropics-claude-for-legal.md">anthropics/claude-for-legal: A suite of plugins for legal workflows…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/aws-stripe-compliance-agents.md">Production-grade AI agents for financial compliance: Lessons from Stripe</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-8-4" data-band="5">
+<header><span class="aid">8.4</span><h4>Interpret the unclear rules</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Specialists in risk, compliance, and legal rule on unclear cases, such as a novel product, two conflicting rules, or a regulator&#x27;s unstated expectation.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Coding rules exposes gaps; interpreting them is the hard part, and it carries accountability to a regulator. Each ruling is recorded, so the next similar case becomes routine.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Rulings, recorded for reuse</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Questions the review could not settle.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Named specialists; sometimes the regulator.</dd></div>
+<div><dt>Stakeholders</dt><dd>Legal, Compliance, Risk, Regulators</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/ey-how-regulatory-inventories-deliver-more-value.md">How regulatory inventories can deliver more value</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/uber-redlining-agent.md">Scaling AI in Legal: Building Uber&#x27;s Redlining Agent</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-8-5" data-band="4">
+<header><span class="aid">8.5</span><h4>Validate models independently</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>For changes that use models, independent validators challenge the design, data, and limits; agents run the tests and prepare the documentation.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Model risk guidance asks for independent challenge by qualified people, and US guidance leaves agents out, so each bank sets its own standard. Test execution is automatable.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Validation report; Model limits</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Graded tests and their results.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Model risk management.</dd></div>
+<div><dt>Stakeholders</dt><dd>Model risk, Data science</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/federalreserve-sr-11-7-model-risk-guidance.md">Supervisory Guidance on Model Risk Management (SR 11-7, attachment)</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/occ-bulletin-2026-13-revised-model-risk-guidance.md">OCC Bulletin 2026-13 / SR 26-2: Model Risk Management, revised guidance</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-8-6" data-band="5">
+<header><span class="aid">8.6</span><h4>Approve a new or significantly changed product</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>For a new or significantly changed product, a cross-functional group and a senior committee approve, approve with conditions, or decline; agents prepare the proposal.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Regulators expect a formal decision by accountable senior leaders for new products (FINRA, FCA Consumer Duty). The proposal is draftable; approval is an act of accountability.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Product approval, with conditions</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Review memo, evidence pack and target-market definition.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Compliance, legal, operations, finance and the senior approvers.</dd></div>
+<div><dt>Stakeholders</dt><dd>Product approval committee, Compliance, Legal, Operations, Finance</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/finra-ntm-05-26-reviewing-new-products.md">NASD Notice to Members 05-26: Recommended Best Practices for Reviewing New…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-fg22-5-consumer-duty-guidance.md">FG22/5 Final non-Handbook Guidance for firms on the Consumer Duty</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><p class="return"><span aria-hidden="true">↩</span> A failed check returns to Build <a href="#build">Go to Build</a></p></div></section><section class="stage" id="release">
+<div class="shead"><span class="snum">09</span><h3>Release</h3>
+<p class="goal">Put it live and make the enterprise ready</p><div class="dist" role="img" aria-label="8 activities: 2 runs itself, 2 agent-led, 2 shared, 2 person-led"><span class="b1" style="flex:2" title="Runs itself: 2"></span><span class="b2" style="flex:2" title="Agent-led: 2"></span><span class="b3" style="flex:2" title="Shared: 2"></span><span class="b4" style="flex:2" title="Person-led: 2"></span></div>
+<p class="move">Move in the product system: Release</p></div>
+<div class="acts"><article class="act" id="a-9-1" data-band="1">
+<header><span class="aid">9.1</span><h4>Ship small, reversible changes</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Changes below agreed thresholds for impact, observability, and reversibility go live on checks alone, with no board and no manual sign-off.</p>
+<p class="why"><span class="lbl">Why it sits here</span>The UK regulator found change boards approved over 90% of major changes. One bank&#x27;s rule-based risk scoring barely beat chance, so thresholds need better signals and tuning from experience.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Release record</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Passed checks and a risk classification inside the limits.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Risk partners, who agree the limits with the area&#x27;s owner; change management.</dd></div>
+<div><dt>Stakeholders</dt><dd>Risk, Change management, Area owner</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-implementing-technology-change.md">Implementing technology change</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-kapel-ing-change-incident-prediction.md">Learning from Change: Predictive Models for Incident Prevention in a…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-2" data-band="4">
+<header><span class="aid">9.2</span><h4>Set bounded live tests for higher stakes</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>People set the cohort, duration, customer-outcome measures, and stopping rules for a live test of a higher-stakes change; a risk agent enforces them.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Pilots count as good practice with the UK regulator when outcome measures come first and results are split by customer group. Choosing exposure is risk appetite; enforcement is mechanical.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Test plan with limits and stopping rules</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Success measures, guardrails and any approval conditions.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Risk and compliance for the test limits.</dd></div>
+<div><dt>Stakeholders</dt><dd>Risk, Compliance, Area owner</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-outcomes-monitoring-good-practice-2026.md">Outcomes monitoring: good practice and areas for improvement</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-3" data-band="1">
+<header><span class="aid">9.3</span><h4>Roll out in steps, roll back on a breach</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents widen exposure step by step, watch guardrail metrics at each step, and roll back automatically when a limit is crossed.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Rollout against preset limits is deterministic and time-critical, which favors automation. At Meta, gating the riskiest half of changes caught 85 to 89% of those that caused incidents.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Rollout log; Rollback record</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Instrumentation and guardrails.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Site reliability and operations for limits and alerts.</dd></div>
+<div><dt>Stakeholders</dt><dd>Site reliability, Operations</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-abreu-meta-diff-risk-llm-release.md">Moving Faster and Reducing Risk: Using LLMs in Release Deployment</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-4" data-band="3">
+<header><span class="aid">9.4</span><h4>Confirm operational readiness</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents walk a readiness checklist built from past incidents covering runbooks, capacity, alerts, fraud, and servicing effects. Operations leaders accept the remaining risk.</p>
+<p class="why"><span class="lbl">Why it sits here</span>AWS grows its readiness questions from its own incidents, each with a risk-rated answer. Answering from records suits agents; accepting risk belongs to whoever runs the operation.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Readiness review; Accepted risks</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The change, its limits and its dependencies.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Operations, fraud, servicing and resilience teams.</dd></div>
+<div><dt>Stakeholders</dt><dd>Operations, Fraud, Servicing, Resilience</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/aws-operational-readiness-reviews-whitepaper.md">Operational Readiness Reviews (ORR) (AWS Well-Architected whitepaper)</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-5" data-band="2">
+<header><span class="aid">9.5</span><h4>Ready support and the frontline</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents turn the release into help articles, internal guidance, training, and test questions, and update the support agent before customers ask.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Intercom counts a feature as shipped only when its support agent can answer questions about it. An agent drafts the content and a named manager signs off (first-party).</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Help content; Frontline guidance; Support agent tests</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>An account of what was built.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Support, training and knowledge management.</dd></div>
+<div><dt>Stakeholders</dt><dd>Support, Training, Branch and contact-center leaders</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/intercom-fin-npi-agent-readiness.md">The new product introduction process: How to make sure your Agent is ready…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-6" data-band="4">
+<header><span class="aid">9.6</span><h4>Position the launch</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on b4"></i><i class=""></i></span><span class="chip b4t">Person-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Product and marketing people decide who the launch is for, what it promises, and how the story is told; agents draft assets, variants, and channel plans.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Producing assets is routine for agents. Positioning is a bet about customers and brand. Placement is inference from adjacent evidence.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Positioning; Launch assets</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The problem, the evidence and what the change promises.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Marketing, brand and sales; legal for claims.</dd></div>
+<div><dt>Stakeholders</dt><dd>Marketing, Brand, Sales, Legal</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/productschool-launch-checklist-product-marketers.md">Product launch checklist for product marketers (Product School)</a> <span class="ev">vendor claim</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-7" data-band="3">
+<header><span class="aid">9.7</span><h4>Notify customers and regulators</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents draft customer notices, disclosures, terms changes, and regulator notifications from the change record; legal and compliance approve the wording.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Drafting from a complete trail is routine. Disclosures and notifications carry legal effect, so approval stays with named people. Inference; no direct source in the library.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Customer notices; Disclosures; Regulator notifications</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The decision record, approvals and conditions.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Legal, compliance, regulatory affairs and customer communications.</dd></div>
+<div><dt>Stakeholders</dt><dd>Legal, Compliance, Regulatory affairs, Communications</dd></div>
+<div class="wide"><dt>Basis: Inference</dt><dd><ul><li class="none">No source note; this placement is inference from the thesis and the system description.</li></ul></dd></div></dl>
+</details></article><article class="act" id="a-9-8" data-band="2">
+<header><span class="aid">9.8</span><h4>Coordinate the launch</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents run the launch plan, tracking readiness status from each team&#x27;s systems, calendar holds, go or no-go inputs, and stakeholder updates.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Status and coordination are fetch-and-carry. Vendor agents already watch critical-path tasks and send updates. A person makes the go or no-go call on a major launch.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Launch plan; Go or no-go record</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Readiness from every activity in this stage.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Every team with a launch task.</dd></div>
+<div><dt>Stakeholders</dt><dd>Launch teams, Sponsors</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/servicenow-docs-now-assist-spm-release-notes.md">Now Assist for Strategic Portfolio Management (SPM) release notes</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article></div></section><section class="stage" id="learn">
+<div class="shead"><span class="snum">10</span><h3>Learn</h3>
+<p class="goal">Measure impact and open the next round</p><div class="dist" role="img" aria-label="9 activities: 2 runs itself, 4 agent-led, 1 shared, 2 human judgment"><span class="b1" style="flex:2" title="Runs itself: 2"></span><span class="b2" style="flex:4" title="Agent-led: 4"></span><span class="b3" style="flex:1" title="Shared: 1"></span><span class="b5" style="flex:2" title="Human judgment: 2"></span></div>
+<p class="move">Move in the product system: Learn</p></div>
+<div class="acts"><article class="act" id="a-10-1" data-band="2">
+<header><span class="aid">10.1</span><h4>Read results against the hypothesis</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents read in-market results against what the statement of intent said would prove it wrong, split by customer group, and state what was learned.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Spotify&#x27;s platform checks every experiment for validity and regressions automatically (first-party). Readouts are mechanical once measures are fixed in advance.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Results readout</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Instrumentation, success measures and what would prove the bet wrong.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Analytics for the experiment platform.</dd></div>
+<div><dt>Stakeholders</dt><dd>Analytics, Finance</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/spotify-engineering-experiments-with-learning.md">Beyond Winning: Spotify&#x27;s Experiments with Learning Framework</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-2" data-band="2">
+<header><span class="aid">10.2</span><h4>Watch live changes and respond</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Risk and steward agents watch every change after release, investigate anomalies, propose fixes, and roll back within limits; people lead serious incidents.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Ramp&#x27;s on-call agent posts an incident report in about 13 minutes and hands fixes to a coding agent for human review (first-party). The limits move with experience.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Anomaly reports; Incident reviews</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Release limits and guardrails.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Operations and incident management.</dd></div>
+<div><dt>Stakeholders</dt><dd>Operations, Incident management, Risk</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/ramp-builders-how-we-built-oca.md">How we built OCA, our AI on-call assistant</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-3" data-band="1">
+<header><span class="aid">10.3</span><h4>Fix paper cuts</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Steward agents clear small defects and friction in their platform, journey, or process as they appear, inside limits agreed in advance.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Small, observable, reversible changes are the clearest case for release without review. Shopify&#x27;s agent went from 36% to 77% of changes accepted in two months on better context alone.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Small fixes, each with its trail</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Signals from live use.</dd></div>
+<div><dt>Needs from other teams</dt><dd>The person who answers for the area, for the limits.</dd></div>
+<div><dt>Stakeholders</dt><dd>Area owner, Platform teams</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/x-tobi-learning-on-the-shop-floor.md">Learning on the Shop floor</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-4" data-band="2">
+<header><span class="aid">10.4</span><h4>Learn from support and operations</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents mine support contacts, complaints, and operational exceptions tied to the change, and feed missing policies and unrecorded fixes into shared knowledge.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Airbnb captures support agents&#x27; choices and flags in the flow of work, cutting model updates from about three months to weekly (first-party).</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Post-launch themes; Knowledge updates</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The release and its support content.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Support, complaints and operations.</dd></div>
+<div><dt>Stakeholders</dt><dd>Support, Complaints, Operations</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/arxiv-airbnb-agent-in-the-loop.md">Agent-in-the-Loop: A Data Flywheel for Continuous Improvement in LLM-based…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/nber-brynjolfsson-generative-ai-at-work.md">Generative AI at Work</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-5" data-band="3">
+<header><span class="aid">10.5</span><h4>Monitor customer outcomes</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class="on b3"></i><i class=""></i><i class=""></i></span><span class="chip b3t">Shared</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents track outcome measures by customer group, including vulnerable customers, and draft the monitoring report; accountable owners decide remedies.</p>
+<p class="why"><span class="lbl">Why it sits here</span>The UK regulator expects reasons for thresholds, tested remedies, named owners, and board visibility. Tracking is automatic; deciding a remedy is accountable judgment.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Outcome monitoring report; Remedies with owners</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Customer-outcome measures set in Frame.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Compliance, conduct risk and the board.</dd></div>
+<div><dt>Stakeholders</dt><dd>Compliance, Conduct risk, Board</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fca-outcomes-monitoring-good-practice-2026.md">Outcomes monitoring: good practice and areas for improvement</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-6" data-band="1">
+<header><span class="aid">10.6</span><h4>Keep the trail and add to shared knowledge</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class="on b1"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b1t">Runs itself</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents keep what is in market linked to its problem, evidence, intent, and decisions, writing lessons, constraints, and workarounds into shared knowledge.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Lineage as a byproduct of work is the pattern at Uber, Shopify, and Ramp, and regulators already expect the record. What was never written down cannot be recovered.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>The trail; Shared knowledge entries</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Every artifact on this line.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Nobody, when the work happens where agents can see it.</dd></div>
+<div><dt>Stakeholders</dt><dd>Audit, Future teams</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/pragmatic-engineer-ubers-ai-infra-from-the-inside.md">Uber&#x27;s AI infra, from the inside</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/x-tobi-learning-on-the-shop-floor.md">Learning on the Shop floor</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/x-eglyman-introducing-glass-learn-things-once.md">Introducing Glass: Learn Things Once.</a> <span class="ev">vendor claim</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-7" data-band="2">
+<header><span class="aid">10.7</span><h4>Set up the next tests</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class="on b2"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="chip b2t">Agent-led</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>Agents propose and set up the next tests from what was learned, specifying variants, cohorts, sample sizes, and guardrails. Routine ones start on their own inside the test limits.</p>
+<p class="why"><span class="lbl">Why it sits here</span>Experiment setup is structured and repeatable, and platforms already automate much of it. The person holding the thesis steers which questions deserve a test. Partly inference.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Next test plans</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The results readout.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Analytics and risk for the test limits.</dd></div>
+<div><dt>Stakeholders</dt><dd>Analytics, Risk</dd></div>
+<div class="wide"><dt>Basis: Evidence plus inference</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/spotify-engineering-experiments-with-learning.md">Beyond Winning: Spotify&#x27;s Experiments with Learning Framework</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-8" data-band="5">
+<header><span class="aid">10.8</span><h4>Judge what the results mean</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person who holds the thesis judges whether the bet worked, what the surprises mean, and whether to scale, change, or stop. This opens the next round.</p>
+<p class="why"><span class="lbl">Why it sits here</span>People who only watch a reliable system lose attention and skill, so judgment has to be practiced on purpose. Reading surprise against strategy is the next act of discovery.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Updated hypothesis; Decision record for the next round</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>Readouts, outcome monitoring and post-launch themes.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Colleagues and customers, for what the numbers cannot say.</dd></div>
+<div><dt>Stakeholders</dt><dd>Area owner, Peers, Customers</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/bainbridge-ironies-of-automation.md">Ironies of automation</a> <span class="ev">independent</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/hbs-dellacqua-falling-asleep-at-the-wheel.md">Falling Asleep at the Wheel: Human/AI Collaboration in a Field Experiment…</a> <span class="ev">independent</span></li></ul></dd></div></dl>
+</details></article><article class="act" id="a-10-9" data-band="5">
+<header><span class="aid">10.9</span><h4>Answer for the outcome</h4>
+<span class="place"><span class="meter" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on b5"></i></span><span class="chip b5t">Human judgment</span></span></header>
+<div class="two"><p class="desc"><span class="lbl">What happens</span>The person who answers for the product area accounts for how it performs to leadership, risk committees, and regulators; agents prepare the material.</p>
+<p class="why"><span class="lbl">Why it sits here</span>There is no sign of accountability moving to agents, and supervisors are firming it up. Accountability attaches to outcomes, so it stays with a person while individual changes flow.</p></div>
+<details><summary>Artifacts, dependencies, stakeholders, evidence</summary>
+<dl><div><dt>Produces</dt><dd>Outcome reviews; Committee and regulator reporting</dd></div>
+<div><dt>Needs from earlier steps</dt><dd>The trail and the outcome monitoring report.</dd></div>
+<div><dt>Needs from other teams</dt><dd>Leadership, risk committees, regulators.</dd></div>
+<div><dt>Stakeholders</dt><dd>Leadership, Risk committees, Regulators</dd></div>
+<div class="wide"><dt>Basis: Cited evidence</dt><dd><ul><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/fsb-sound-practices-responsible-ai-adoption-2026.md">Sound Practices for Responsible Adoption of Artificial Intelligence in…</a> <span class="ev">first-party</span></li><li><a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/sources/lenny-podcast-sherwin-wu-openai-codex.md">&quot;Engineers are becoming sorcerers&quot; | The future of software development…</a> <span class="ev">first-party</span></li></ul></dd></div></dl>
+</details></article><p class="return"><span aria-hidden="true">↩</span> What is learned returns to Sense, and next tests return to Shape <a href="#sense">Go to Sense</a></p></div></section>
+</section>
+
+<section aria-labelledby="h-ten">
+<h2 id="h-ten">Tensions with the future-of-product thesis</h2>
+<p class="sub">Where this page strains against <a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/tasks/research-future-of-product/04-truths.md">the thesis</a> and <a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/tasks/research-future-of-product/07-product-system.md">the product system</a> it draws on. Left visible on purpose.</p>
+<div class="notes"><div class="note"><h4>A linear timeline flattens work that loops</h4><p>The system description gives eleven moves in flexible order. This page keeps them in sequence because a timeline was asked for, groups Prototype and Challenge as Shape, and marks five returns. Discovery work in particular stays open-ended.</p></div><div class="note"><h4>Classification can be misread as a process rule</h4><p>The thesis says choosing problems to pursue and inventing answers defy step-by-step checklists. The bands describe who is likely to carry an activity, while saying nothing about how a person should do the judgment work.</p></div><div class="note"><h4>Describing an idea and testing it converge</h4><p>Truth 6 says describing an idea and trying it stop being separate phases. Frame and Shape are drawn as two stages here, with a return arrow between them, though in practice they interleave.</p></div><div class="note"><h4>Design, Build, and Verify have thin support in the thesis</h4><p>No truth yet covers where engineering attention goes in these stages. Placements there lean on outside evidence about risk-stratified review and independent checking, and on inference.</p></div><div class="note"><h4>Agent-to-agent settlement remains unproven</h4><p>Truth 12 has steward agents negotiating routine integrations. No production example exists yet, so asking owners sits at Shared and trading priorities stays at Human judgment. Both could move left if published terms work at enterprise scale.</p></div><div class="note"><h4>Automation absorbs the tasks newcomers learn on</h4><p>Most activities placed at Runs itself or Agent-led are the tasks juniors used to learn on. The line shows where judgment is needed while leaving open how it is taught.</p></div></div>
+</section>
+
+<footer class="foot">
+<p><strong>How to read the evidence.</strong> Each activity lists the source notes behind its placement, labelled first-party, independent, vendor claim or anecdote, and says where the placement is inference. Numbers come from those notes; first-party and vendor figures are the companies' own. The notes live in the project's <a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/research/INDEX.md">research library</a>. The same content as a table is in <a href="https://github.com/dudgeon/product-agent-and-harness/blob/main/tasks/canonical-product-tasks/activities.md">activities.md</a>.</p>
+</footer>
+</main>
+<script>
+(function () {
+  var root = document.querySelector('.wrap');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.fb'));
+  var acts = Array.prototype.slice.call(document.querySelectorAll('.act'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.staff .nt'));
+  var active = null;
+  function apply() {
+    root.classList.toggle('dim', active !== null);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.band === active)); });
+    acts.forEach(function (a) { a.classList.toggle('off', active !== null && a.dataset.band !== active); });
+    marks.forEach(function (m) { m.classList.toggle('off', active !== null && !m.classList.contains('b' + active)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { active = active === b.dataset.band ? null : b.dataset.band; apply(); });
+  });
+  var all = document.getElementById('toggle-all');
+  all.addEventListener('click', function () {
+    var open = all.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.act details').forEach(function (d) { d.open = open; });
+    all.setAttribute('aria-pressed', String(open));
+    all.textContent = open ? 'Close all details' : 'Open all details';
+  });
+  function openTarget() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('act')) { el.classList.remove('off'); }
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+})();
+
+</script>
+</body>
+</html>

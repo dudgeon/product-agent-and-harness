@@ -1,0 +1,1600 @@
+{
+ "title": "Canonical product tasks of the future",
+ "lede": "Coding is already scaling. The larger opportunity is scaling problem discovery, intent, shaping, enterprise coordination, and market learning alongside it. This timeline maps that work across 64 activities at a five-year horizon, placing each on a spectrum from work agents will likely run on their own to calls that remain human judgment.",
+ "loop_note": "The linear layout is a reading aid. Real product work loops. Shaping cycles through framing, prototyping, and challenge many times before a bet is chosen. Delivery sends work back whenever a check or result exposes a flaw, and market learning opens the next round. Return arrows mark where each loop re-enters.",
+ "horizon_note": "Placements describe where most instances of an activity are likely to sit in about five years at a large, regulated enterprise, judged by the direction and pace of today's evidence. They are tendencies. High-stakes instances of agent-run work will still draw human attention, and many placements assume groundwork few enterprises have finished, including written-down knowledge, rules held as data, and safe places to test.",
+ "bands": [
+  {
+   "n": 1,
+   "name": "Runs itself",
+   "short": "Agents end to end",
+   "def": "Likely fully automated. Agents run the work end to end; people see results and exceptions."
+  },
+  {
+   "n": 2,
+   "name": "Agent-led",
+   "short": "People set limits",
+   "def": "Agents do the work within limits people set. People sample the output and tune the limits."
+  },
+  {
+   "n": 3,
+   "name": "Shared",
+   "short": "Agents prepare, people settle",
+   "def": "Agents draft, prepare, and check. People settle the parts that carry risk or ambiguity."
+  },
+  {
+   "n": 4,
+   "name": "Person-led",
+   "short": "Agents amplify",
+   "def": "A person leads the work. Agents widen the search, speed the mechanics, and argue the other side."
+  },
+  {
+   "n": 5,
+   "name": "Human judgment",
+   "short": "A person's call",
+   "def": "High judgment and accountability. The call belongs to a person; agents supply evidence."
+  }
+ ],
+ "stages": [
+  {
+   "id": "sense",
+   "n": 1,
+   "name": "Sense",
+   "goal": "Find problems worth solving",
+   "move": "Sense",
+   "returns": null,
+   "activities": [
+    {
+     "id": "1.1",
+     "name": "Watch outcomes and signals",
+     "band": 1,
+     "desc": "Agents watch product outcomes, operational telemetry, complaints, and support contacts around the clock, surfacing shortfalls and opportunities on their own.",
+     "why": "Monitoring is high-volume, repeatable, and easy to verify against its source. Vendor agents already watch tasks and metrics unprompted. The gap is consented, connected data.",
+     "artifacts": [
+      "Signal feed",
+      "Problem and opportunity briefs linked to sources"
+     ],
+     "needs_earlier": "Results, lessons and the trail from the last round of Learn (the loop returns here).",
+     "needs_others": "Data platform, operations, support and complaints teams for access; privacy for consent.",
+     "stakeholders": [
+      "Data platform",
+      "Operations",
+      "Support",
+      "Privacy"
+     ],
+     "sources": [
+      "servicenow-docs-now-assist-spm-release-notes",
+      "spotify-engineering-experiments-with-learning"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "1.2",
+     "name": "Synthesize the customer's voice",
+     "band": 2,
+     "desc": "Agents read calls, chats, complaints, reviews, and survey text, cluster and size the themes, and link each summary to the underlying recordings.",
+     "why": "Research synthesis is the largest gap between what PMs want from AI and what they use it for (survey of 1,750). People sample the source links because summaries can flatten telling details.",
+     "artifacts": [
+      "Theme map with counts",
+      "Traceable summaries"
+     ],
+     "needs_earlier": "The signal feed.",
+     "needs_others": "Contact-center and research teams for recordings; legal and privacy for consented use.",
+     "stakeholders": [
+      "Support",
+      "Research",
+      "Privacy",
+      "Legal"
+     ],
+     "sources": [
+      "lennys-newsletter-ai-tools-overdelivering-results",
+      "producttalk-customer-interview-analysis-ai"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "1.3",
+     "name": "Scan the market and the rulebook",
+     "band": 2,
+     "desc": "Agents track competitor launches, pricing, terms, market shifts, and upcoming rule changes, flagging what affects each product area.",
+     "why": "Gathering and summarizing public sources is routine for agents today; competitive research is among the largest reported time savings (vendor survey). People weigh what matters.",
+     "artifacts": [
+      "Competitor and market watch",
+      "Regulatory horizon notes"
+     ],
+     "needs_earlier": "The areas and outcomes each team answers for.",
+     "needs_others": "Strategy for market framing; regulatory affairs for the reading of upcoming rules.",
+     "stakeholders": [
+      "Strategy",
+      "Regulatory affairs",
+      "Compliance"
+     ],
+     "sources": [
+      "productboard-ai-in-product-management-report"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "1.4",
+     "name": "Spend time with customers firsthand",
+     "band": 4,
+     "desc": "Product people spend time with customers, frontline staff, and operations where nuance matters, building empathy and conviction that summaries rarely carry.",
+     "why": "Conviction about what hurts comes from being there. Off-the-shelf LLM interviewers acknowledge often and probe little; 4.9% of their turns were deepening probes. Agents prepare and record.",
+     "artifacts": [
+      "Field notes",
+      "Interview snapshots"
+     ],
+     "needs_earlier": "Themes that say where to look and whom to meet.",
+     "needs_others": "Relationship managers, branch and contact-center leaders for access to customers and staff.",
+     "stakeholders": [
+      "Frontline teams",
+      "Relationship managers",
+      "Operations"
+     ],
+     "sources": [
+      "arxiv-interviewbot-mllm-led-interviews",
+      "producttalk-generative-ai-discovery"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "1.5",
+     "name": "Choose which problems deserve a bet",
+     "band": 5,
+     "desc": "The person who answers for an outcome picks the few problems worth a bet from the many surfaced, weighing customer pain, strategy, timing, and what the organization can carry.",
+     "why": "Choosing is already the scarce skill, and accountability is staying with people as regulators firm it up. Agents rank and argue the options; the choice expresses strategy and values.",
+     "artifacts": [
+      "A short list of problems, with reasons for those left out"
+     ],
+     "needs_earlier": "Briefs, themes, market notes and firsthand conviction.",
+     "needs_others": "Leadership for strategy and appetite; neighboring product lines for overlap.",
+     "stakeholders": [
+      "Area leadership",
+      "Other product lines",
+      "Strategy"
+     ],
+     "sources": [
+      "fsb-sound-practices-responsible-ai-adoption-2026",
+      "lenny-podcast-sherif-mansour-first-principles-pm"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "investigate",
+   "n": 2,
+   "name": "Investigate",
+   "goal": "Find out why",
+   "move": "Investigate",
+   "returns": null,
+   "activities": [
+    {
+     "id": "2.1",
+     "name": "Lay out competing explanations",
+     "band": 2,
+     "desc": "Agents query product, operational, and financial data to build competing explanations for a problem, showing evidence for and against each and what would distinguish them.",
+     "why": "Breadth analysis over existing data is fast, repeatable, and verifiable against the underlying queries. A person picks which explanation to pursue. Placement is inference from the system's moves.",
+     "artifacts": [
+      "Explanations with evidence for and against",
+      "Open questions"
+     ],
+     "needs_earlier": "A chosen problem.",
+     "needs_others": "Analytics for agreed metric definitions; data owners for access.",
+     "stakeholders": [
+      "Analytics",
+      "Data owners",
+      "Finance"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "2.2",
+     "name": "Check what the organization already knows",
+     "band": 1,
+     "desc": "Agents search prior experiments, decision records, past failures, and known constraints, answering \"have we tried this?\" and \"can we already do this?\" in seconds.",
+     "why": "Wherever records exist, this is the best-evidenced shift in the research. Stripe and Ramp run company-wide knowledge agents. The limit is how much is written down and kept current.",
+     "artifacts": [
+      "Prior-work digest",
+      "Known constraints and workarounds"
+     ],
+     "needs_earlier": "The trail and shared knowledge kept by earlier rounds.",
+     "needs_others": "Platform teams and their steward agents for a current account of what exists.",
+     "stakeholders": [
+      "Platform teams",
+      "Architecture",
+      "Knowledge owners"
+     ],
+     "sources": [
+      "stripe-meet-knowledge-ai-platform",
+      "x-eglyman-introducing-glass-learn-things-once"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "2.3",
+     "name": "Run structured interviews at scale",
+     "band": 3,
+     "desc": "Agents recruit consented customers, run structured interviews and surveys in volume, link each answer to its recording, and suggest who a person should meet.",
+     "why": "Agent interviewers scale breadth, yet today they probe weakly and stack questions. The trajectory favors agents for structured questions; people design the study and read the outliers.",
+     "artifacts": [
+      "Interview corpus",
+      "Coded answers linked to recordings"
+     ],
+     "needs_earlier": "Explanations to test and the segments they concern.",
+     "needs_others": "Privacy and legal for consent and contact rules; research operations for panels.",
+     "stakeholders": [
+      "Privacy",
+      "Legal",
+      "Research operations"
+     ],
+     "sources": [
+      "arxiv-interviewbot-mllm-led-interviews"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "2.4",
+     "name": "Go deep with a few customers",
+     "band": 4,
+     "desc": "A person interviews and observes a handful of customers on ambiguous questions such as motives, workarounds, trust, and the moment something goes wrong.",
+     "why": "Depth depends on follow-up, rapport, and noticing what goes unsaid. Agents prepare guides, transcribe, and compare notes, buying the person more time in the room.",
+     "artifacts": [
+      "Depth-interview notes",
+      "A sharper account of the problem"
+     ],
+     "needs_earlier": "Agent interviews that show where the answers get interesting.",
+     "needs_others": "Frontline teams for introductions; privacy for consent.",
+     "stakeholders": [
+      "Frontline teams",
+      "Privacy"
+     ],
+     "sources": [
+      "producttalk-generative-ai-discovery",
+      "lenny-podcast-rob-snyder-power-of-pull"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "2.5",
+     "name": "Size the opportunity",
+     "band": 2,
+     "desc": "Agents estimate how many customers are affected, the money and risk at stake, and the trend, using agreed definitions and showing their work.",
+     "why": "Sizing is arithmetic over data with a visible method, so it is easy to verify. The assumptions are a person's to accept. Placement is inference; the library has no direct measure.",
+     "artifacts": [
+      "Sizing with stated assumptions",
+      "Cost of doing nothing"
+     ],
+     "needs_earlier": "The explanation the team believes.",
+     "needs_others": "Finance for agreed definitions of the measures that matter.",
+     "stakeholders": [
+      "Finance",
+      "Analytics"
+     ],
+     "sources": [],
+     "basis": "inference"
+    }
+   ]
+  },
+  {
+   "id": "frame",
+   "n": 3,
+   "name": "Frame",
+   "goal": "State the belief and the intent",
+   "move": "Hypothesize",
+   "returns": null,
+   "activities": [
+    {
+     "id": "3.1",
+     "name": "Form the hypothesis",
+     "band": 5,
+     "desc": "A person states a belief about the problem and its answer, specifying what will change, for whom, and why this answer now.",
+     "why": "The thesis places human leverage in deciding which problems matter and inventing bold answers. Agents sharpen wording and supply counterexamples; the conviction is the person's.",
+     "artifacts": [
+      "A hypothesis in a few sentences"
+     ],
+     "needs_earlier": "A sharp account of the problem and its size.",
+     "needs_others": "Colleagues in design, engineering and operations as sparring partners.",
+     "stakeholders": [
+      "Design",
+      "Engineering",
+      "Operations"
+     ],
+     "sources": [
+      "lenny-podcast-ambrosino-codex-product-work",
+      "lenny-podcast-sherif-mansour-first-principles-pm"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "3.2",
+     "name": "Write the statement of intent",
+     "band": 4,
+     "desc": "The person writes a short statement of intent covering the change, the outcome it should move, the accepted risk, what would prove it wrong, and the trade-offs.",
+     "why": "It stays short because agents supply the standing rules. An agent can interview the author and draft; outcome, risk, and trade-offs are commitments only a person can make.",
+     "artifacts": [
+      "Statement of intent"
+     ],
+     "needs_earlier": "The hypothesis and the evidence behind it.",
+     "needs_others": "The person who answers for the area, for appetite on risk.",
+     "stakeholders": [
+      "Area owner",
+      "Risk partner"
+     ],
+     "sources": [
+      "uber-ai-prototyping"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "3.3",
+     "name": "Attach the standing rules",
+     "band": 1,
+     "desc": "Agents attach the standards, policies, and regulatory obligations that apply to the change on day one, along with their sources, so nobody restates them by hand.",
+     "why": "Lookup against rules held as data is deterministic work, and a product-counsel plugin already walks obligations by category. The record of obligations will stay incomplete for a long time.",
+     "artifacts": [
+      "Applicable obligations, linked to their sources"
+     ],
+     "needs_earlier": "A statement of intent precise enough to classify.",
+     "needs_others": "Compliance, legal, architecture and security, who own the rules and interpret unclear ones.",
+     "stakeholders": [
+      "Compliance",
+      "Legal",
+      "Architecture",
+      "Security"
+     ],
+     "sources": [
+      "ey-how-regulatory-inventories-deliver-more-value",
+      "github-anthropics-claude-for-legal",
+      "fca-fg22-5-consumer-duty-guidance"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "3.4",
+     "name": "Classify the change by risk",
+     "band": 3,
+     "desc": "Agents triage whether the change is new or a material modification and which reviews it will need; compliance and risk partners confirm the unclear cases.",
+     "why": "Regulators ask firms for practical criteria for \"new\" and \"significant,\" and to review fully when unsure. Agents can apply those criteria; edge calls belong to specialists.",
+     "artifacts": [
+      "Risk classification",
+      "Review path"
+     ],
+     "needs_earlier": "The statement of intent and its obligations.",
+     "needs_others": "Compliance and risk for the criteria and the edge cases.",
+     "stakeholders": [
+      "Compliance",
+      "Risk"
+     ],
+     "sources": [
+      "finra-ntm-05-26-reviewing-new-products",
+      "fca-fg22-5-consumer-duty-guidance"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "3.5",
+     "name": "Define success and guardrails",
+     "band": 3,
+     "desc": "Agents propose outcome measures, guardrail metrics, and customer-group splits from agreed definitions; the person chooses what success and harm mean for this bet.",
+     "why": "Measures and instrumentation plans are draftable. The UK regulator warns that conversion is a poor proxy for customer outcomes, so what counts as a good outcome is a judgment.",
+     "artifacts": [
+      "Success measures",
+      "Guardrails and stopping rules"
+     ],
+     "needs_earlier": "The outcome named in the statement of intent.",
+     "needs_others": "Analytics and finance for definitions; compliance for customer-outcome measures.",
+     "stakeholders": [
+      "Analytics",
+      "Finance",
+      "Compliance"
+     ],
+     "sources": [
+      "fca-outcomes-monitoring-good-practice-2026"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "n": 4,
+   "name": "Shape",
+   "goal": "Make it concrete, then attack it",
+   "move": "Prototype · Challenge",
+   "returns": {
+    "to": "frame",
+    "label": "Most ideas go back to Frame, several times"
+   },
+   "activities": [
+    {
+     "id": "4.1",
+     "name": "Choose which answers to explore",
+     "band": 4,
+     "desc": "The person decides which candidate answers are worth building and sets in advance what would stop each one.",
+     "why": "Cheap prototypes multiply options, and more candidates mean more choosing. Taste and a stopping rule set in advance keep the slate honest. Agents suggest variants.",
+     "artifacts": [
+      "A slate of candidates",
+      "A stopping rule for each"
+     ],
+     "needs_earlier": "The statement of intent.",
+     "needs_others": "Design and engineering for what is plausible.",
+     "stakeholders": [
+      "Design",
+      "Engineering"
+     ],
+     "sources": [
+      "lenny-podcast-mark-pincus-proven-better-new"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "4.2",
+     "name": "Build working prototypes",
+     "band": 1,
+     "desc": "Agents turn an idea into a working version within hours, per channel, using design-system packs and safe copies of real systems.",
+     "why": "This is the fastest-moving shift in the evidence. At Stripe, 3,000 people made 12,000 prototypes (first-party). Mobile-first and safety-critical flows still lag.",
+     "artifacts": [
+      "Working prototypes per channel"
+     ],
+     "needs_earlier": "The slate of candidates.",
+     "needs_others": "Channel and platform teams for design-system packs and safe copies of their systems.",
+     "stakeholders": [
+      "Channel teams",
+      "Platform teams",
+      "Design system owners"
+     ],
+     "sources": [
+      "stripe-harbor-ai-prototyping",
+      "uber-ai-prototyping"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "4.3",
+     "name": "Replay history and model the money",
+     "band": 2,
+     "desc": "Agents replay real traffic and transactions against a candidate and model its economics and operational load before any customer sees it.",
+     "why": "Traffic replay is proven for system logic at a card network (first-party). Running it is mechanical once safe replay exists; people read the surprises.",
+     "artifacts": [
+      "Replay results",
+      "Economic and operational model"
+     ],
+     "needs_earlier": "Prototypes and success measures.",
+     "needs_others": "Platform and data teams for replayable history; finance and treasury for cost assumptions.",
+     "stakeholders": [
+      "Platform teams",
+      "Finance",
+      "Treasury",
+      "Operations"
+     ],
+     "sources": [
+      "americanexpress-io-migrating-the-payments-network-twice"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "4.4",
+     "name": "Screen with simulated customers",
+     "band": 3,
+     "desc": "Agents test candidates on simulated customer panels to thin a slate, calibrating results against real responses before anyone relies on them.",
+     "why": "Simulated panels are biased and too alike, and improve only when corrected against real people. They can thin a slate; settling it takes real customers. How far to trust them is open.",
+     "artifacts": [
+      "Screening results with stated limits"
+     ],
+     "needs_earlier": "Candidates and real interview data to calibrate against.",
+     "needs_others": "Research for calibration data.",
+     "stakeholders": [
+      "Research",
+      "Analytics"
+     ],
+     "sources": [
+      "arxiv-2609-13148-when-can-you-trust-synthetic-users",
+      "nngroup-synthetic-users"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "4.5",
+     "name": "Argue the other side",
+     "band": 2,
+     "desc": "A challenge agent builds the strongest case against the hypothesis, tests for bias such as selection effects, and names the evidence that would settle it.",
+     "why": "Challenge on request is cheap and tireless for agents. Whether to act on it rests with the person. Placement is inference from the system description.",
+     "artifacts": [
+      "The case against",
+      "Tests that would settle it"
+     ],
+     "needs_earlier": "The hypothesis and the evidence so far.",
+     "needs_others": "Colleagues who bring objections from experience.",
+     "stakeholders": [
+      "Peers",
+      "Risk partner"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "4.6",
+     "name": "Test with customers and colleagues",
+     "band": 4,
+     "desc": "People put prototypes in front of real customers, frontline staff, and peers, and watch how they use them.",
+     "why": "Reaction to a real thing is the evidence simulation lacks. Agents schedule, record, and summarize sessions; reading hesitation and delight is a person's craft.",
+     "artifacts": [
+      "Session recordings",
+      "What changed in the hypothesis"
+     ],
+     "needs_earlier": "Working prototypes.",
+     "needs_others": "Frontline teams and research operations for participants.",
+     "stakeholders": [
+      "Frontline teams",
+      "Research operations"
+     ],
+     "sources": [
+      "uber-ai-prototyping",
+      "producttalk-generative-ai-discovery"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "4.7",
+     "name": "Sound out risk, legal and platform owners early",
+     "band": 3,
+     "desc": "The person shares the idea early with risk, compliance, legal, and platform owners; their agents answer routine questions from what is already written down.",
+     "why": "FINRA's guidance asks for compliance and legal early, ideally embedded. Routine answers come from recorded positions in minutes; novel questions still need the specialist.",
+     "artifacts": [
+      "Early concerns and conditions",
+      "Questions that need a specialist"
+     ],
+     "needs_earlier": "A prototype and a risk classification.",
+     "needs_others": "Risk, compliance, legal and platform owners.",
+     "stakeholders": [
+      "Risk",
+      "Compliance",
+      "Legal",
+      "Platform owners"
+     ],
+     "sources": [
+      "finra-ntm-05-26-reviewing-new-products",
+      "github-anthropics-claude-for-legal"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "decide",
+   "n": 5,
+   "name": "Decide",
+   "goal": "Commit, stop, or go another round",
+   "move": "Decide",
+   "returns": {
+    "to": "shape",
+    "label": "\"Another round\" returns to Shape"
+   },
+   "activities": [
+    {
+     "id": "5.1",
+     "name": "Assemble the decision brief",
+     "band": 1,
+     "desc": "Agents gather the evidence, options, costs, and open risks into a decision brief linked back to every source.",
+     "why": "Briefs and presentations are among the largest AI time savings PMs report today (vendor survey). Assembly from linked evidence is routine and easy to check.",
+     "artifacts": [
+      "Decision brief"
+     ],
+     "needs_earlier": "Everything shaping produced.",
+     "needs_others": "Finance for cost figures.",
+     "stakeholders": [
+      "Finance",
+      "Sponsors"
+     ],
+     "sources": [
+      "productboard-ai-in-product-management-report"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "5.2",
+     "name": "Make the call",
+     "band": 5,
+     "desc": "One person holds the thesis and decides whether to commit to the bet, stop it cleanly, or run another round of shaping.",
+     "why": "A meta-analysis found that blending people and AI helps least on decision tasks, so the call should sit with one accountable party. For a bet with real stakes, that is a person.",
+     "artifacts": [
+      "A decision: commit, stop or continue"
+     ],
+     "needs_earlier": "The decision brief and the stopping rules set in Shape.",
+     "needs_others": "The person who answers for the outcome, when the stakes call for it.",
+     "stakeholders": [
+      "Area owner",
+      "Sponsors"
+     ],
+     "sources": [
+      "arxiv-vaccaro-when-human-ai-combinations-are-useful"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "5.3",
+     "name": "Fund in stages and rank the portfolio",
+     "band": 4,
+     "desc": "Leaders release money in stages as evidence arrives and rank the bet against others; agents keep the portfolio view current and model the trade-offs.",
+     "why": "Spotify's leaders rank bets every six months, pitched as if to a venture investor (first-party). Ranking trades strategy against capacity. How staged funding meets annual planning is open.",
+     "artifacts": [
+      "Funding for the next stage",
+      "Ranked portfolio"
+     ],
+     "needs_earlier": "A committed bet with evidence.",
+     "needs_others": "Finance and portfolio leadership; other product lines competing for the same capacity.",
+     "stakeholders": [
+      "Finance",
+      "Portfolio leadership",
+      "Other product lines"
+     ],
+     "sources": [
+      "colossus-ilb-gustav-soderstrom-how-spotify-thinks"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "5.4",
+     "name": "Record the decision",
+     "band": 1,
+     "desc": "Agents write the decision record as the call happens, capturing what was chosen or stopped, why, by whom, and the supporting evidence.",
+     "why": "Capture as a byproduct of work is the pattern that worked at Stripe, Shopify, and Ramp. Spotify's platform already stores each experiment's outcome and the reason it ended.",
+     "artifacts": [
+      "Decision record"
+     ],
+     "needs_earlier": "The decision and its brief.",
+     "needs_others": "Nobody, when the decision happens where agents can see it.",
+     "stakeholders": [
+      "Audit",
+      "Future teams"
+     ],
+     "sources": [
+      "spotify-engineering-experiments-with-learning",
+      "x-tobi-learning-on-the-shop-floor"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "5.5",
+     "name": "Bring sponsors and neighbors along",
+     "band": 4,
+     "desc": "The person wins support from sponsors and the product lines the bet touches; agents tailor the updates and keep everyone's view of status current.",
+     "why": "Updates and status are fetch-and-carry that agents absorb. Persuasion, trading priorities, and trust between leaders run on relationships, which change slowly.",
+     "artifacts": [
+      "Sponsor commitments",
+      "Stakeholder updates"
+     ],
+     "needs_earlier": "The decision record.",
+     "needs_others": "Sponsors, neighboring product lines and shared-service leaders.",
+     "stakeholders": [
+      "Sponsors",
+      "Other product lines",
+      "Shared services"
+     ],
+     "sources": [
+      "zalando-pmo-typical-day-program-manager"
+     ],
+     "basis": "mixed"
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "n": 6,
+   "name": "Design",
+   "goal": "Fit the change into the enterprise",
+   "move": "Design",
+   "returns": null,
+   "activities": [
+    {
+     "id": "6.1",
+     "name": "Draft the solution design",
+     "band": 2,
+     "desc": "Steward agents draft how the change fits existing platforms, covering connections, alternatives considered, and trade-offs to settle.",
+     "why": "Stewards hold a current account of their area, so drafting the fit falls to them. No truth in the thesis yet covers engineering attention here; this placement is inference.",
+     "artifacts": [
+      "Solution design (draft)"
+     ],
+     "needs_earlier": "The statement of intent, obligations and prototypes.",
+     "needs_others": "Each affected platform's steward agent and its current account of the platform.",
+     "stakeholders": [
+      "Platform teams",
+      "Architecture",
+      "Security"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "6.2",
+     "name": "Settle the design trade-offs",
+     "band": 4,
+     "desc": "Engineers, designers, and the person carrying the idea settle the trade-offs the draft exposes, balancing cost against speed, reuse against fit, and risk against reach.",
+     "why": "Trade-offs that turn on facts can be settled between stewards. Those that turn on risk appetite, quality, or strategy need the people who answer for the outcome. Inference from the system description.",
+     "artifacts": [
+      "Solution design (settled)",
+      "Trade-off decisions"
+     ],
+     "needs_earlier": "The drafted solution design.",
+     "needs_others": "Architecture and platform owners for the consequential choices.",
+     "stakeholders": [
+      "Engineering",
+      "Design",
+      "Architecture",
+      "Platform owners"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "6.3",
+     "name": "Discover and map dependencies",
+     "band": 2,
+     "desc": "A dependency agent finds what the change needs from teams it does not control, covering systems, data, gates, approvers, vendors, calendars, and unwritten knowledge.",
+     "why": "No shipped product finds undeclared dependencies today. Research detects links well and types them poorly (F1 0.95 against 0.64). The trajectory is strong; owners verify the map.",
+     "artifacts": [
+      "Dependency map with a source for each edge",
+      "A \"could not find\" list"
+     ],
+     "needs_earlier": "The solution design.",
+     "needs_others": "Owners of each depended-on system, to verify their part of the map.",
+     "stakeholders": [
+      "Platform owners",
+      "Data owners",
+      "Vendors",
+      "Governance gates"
+     ],
+     "sources": [
+      "arxiv-luders-automated-detection-typed-links",
+      "arxiv-tkalich-critical-dependencies-cse"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "6.4",
+     "name": "Ask each owner the smallest question",
+     "band": 3,
+     "desc": "The agent drafts a precise ask for each owner and tracks the answer; an owner's steward answers routine asks, and people handle the contested ones.",
+     "why": "Targeted asks work; a randomized trial cut overdue resolution time by 60%. Untargeted bot volume lands as noise. Agents settling asks between themselves has no proven production case.",
+     "artifacts": [
+      "Asks and answers, recorded once"
+     ],
+     "needs_earlier": "The dependency map.",
+     "needs_others": "Every owner on the map, or their steward agent.",
+     "stakeholders": [
+      "Platform owners",
+      "Support functions",
+      "External parties"
+     ],
+     "sources": [
+      "arxiv-maddila-nudge-overdue-pull-requests",
+      "arxiv-wessel-dont-disturb-me-bots"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "6.5",
+     "name": "Onboard to platforms",
+     "band": 2,
+     "desc": "Agents translate the change into each platform's intake, submit it, collect access, environments, data agreements, and assurance evidence, and track the queue.",
+     "why": "Intake as a schema is the most legible rung of platform onboarding. The thesis expects months to become days; no public case exists yet at a bank or insurer.",
+     "artifacts": [
+      "Intake submissions",
+      "Access and data agreements"
+     ],
+     "needs_earlier": "Answers from owners.",
+     "needs_others": "Platform teams for published intake, lead times and an identity agents can act under.",
+     "stakeholders": [
+      "Platform teams",
+      "Identity and access",
+      "Data governance"
+     ],
+     "sources": [
+      "nhs-england-nrl-onboarding-guidance"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "6.6",
+     "name": "Trade priorities with other product lines",
+     "band": 5,
+     "desc": "When a change needs another team's capacity or roadmap slot, the people who answer for each area trade priorities and agree on who moves.",
+     "why": "Evidence points to platforms publishing terms and agents matching needs against them, with people deciding exceptions. Capacity trades express strategy, so they stay with accountable people.",
+     "artifacts": [
+      "Agreed priorities and dates"
+     ],
+     "needs_earlier": "The dependency map and the funding decision.",
+     "needs_others": "Leaders of the other product lines and platforms.",
+     "stakeholders": [
+      "Other product lines",
+      "Platform owners",
+      "Portfolio leadership"
+     ],
+     "sources": [
+      "dora-accelerate-state-of-devops-2024"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "6.7",
+     "name": "Sequence against real calendars",
+     "band": 2,
+     "desc": "Agents line the work up against release calendars, freeze windows, vendor dates, and gate lead times, replanning when something moves.",
+     "why": "Scheduling against known dates is mechanical. Calendars and lead times are rarely data today, and a precise plan built on guessed lead times misleads until they are measured.",
+     "artifacts": [
+      "Sequenced plan",
+      "Measured lead times per gate"
+     ],
+     "needs_earlier": "Answers and onboarding status.",
+     "needs_others": "Release management and each gate for calendars and lead times.",
+     "stakeholders": [
+      "Release management",
+      "Vendors",
+      "Governance gates"
+     ],
+     "sources": [
+      "servicenow-docs-now-assist-spm-release-notes"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "6.8",
+     "name": "Vet new vendors and data flows",
+     "band": 3,
+     "desc": "When a change brings a new vendor or data flow, agents assemble the due-diligence pack and the contract register entry; procurement, legal, and risk decide.",
+     "why": "EU rules make the map of third-party dependencies a legal record, and the first machine-readable registers were 6.5% clean. Assembly suits agents; accepting a third party's risk is a person's call.",
+     "artifacts": [
+      "Due-diligence pack",
+      "Register entry"
+     ],
+     "needs_earlier": "The dependency map.",
+     "needs_others": "Procurement, legal, third-party risk and information security.",
+     "stakeholders": [
+      "Procurement",
+      "Legal",
+      "Third-party risk",
+      "Security"
+     ],
+     "sources": [
+      "eu-dora-regulation-ict-risk-third-party",
+      "esas-dora-dry-run-register-of-information",
+      "fed-fdic-occ-third-party-risk-guidance-2023"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "n": 7,
+   "name": "Build",
+   "goal": "Create the production change",
+   "move": "Build",
+   "returns": {
+    "to": "design",
+    "label": "A flaw in the fit returns to Design"
+   },
+   "activities": [
+    {
+     "id": "7.1",
+     "name": "Write production code and tests",
+     "band": 1,
+     "desc": "Coding agents write the production change and its tests from the statement of intent and the solution design.",
+     "why": "Coding is already scaling, with Stripe's agents shipping about 1,300 pull requests a week (first-party). This part of the line is furthest along.",
+     "artifacts": [
+      "Production change",
+      "Tests"
+     ],
+     "needs_earlier": "Statement of intent and settled solution design.",
+     "needs_others": "Platform teams for environments and paved paths.",
+     "stakeholders": [
+      "Engineering",
+      "Platform teams"
+     ],
+     "sources": [
+      "howiai-stripe-minions-kaliski",
+      "ai-engineer-uber-software-factory-building-blocks"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "7.2",
+     "name": "Review the design and high-risk code",
+     "band": 3,
+     "desc": "Engineers review the architecture and the high-risk code paths; agents and deterministic checks review the routine remainder.",
+     "why": "Meta's risk-stratified automation has reviewed and landed more than 331,000 low-to-medium-risk changes (first-party). The riskiest changes keep human eyes.",
+     "artifacts": [
+      "Review record",
+      "Risk score per change"
+     ],
+     "needs_earlier": "The change and its tests.",
+     "needs_others": "Security and architecture for the high-risk paths.",
+     "stakeholders": [
+      "Engineering",
+      "Security",
+      "Architecture"
+     ],
+     "sources": [
+      "arxiv-adams-meta-radar-low-risk-review"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "7.3",
+     "name": "Change shared platforms from the outside",
+     "band": 2,
+     "desc": "A feature team's agents propose platform changes as pull requests or well-shaped requests; the platform's steward applies them, often after its owner approves.",
+     "why": "Independence from the platform team is the platform feature most associated with gains in DORA's 2024 survey. Owner approval for consequential changes keeps this agent-led.",
+     "artifacts": [
+      "Platform change requests",
+      "Owner approvals"
+     ],
+     "needs_earlier": "The solution design and platform onboarding.",
+     "needs_others": "The platform owner and its steward agent.",
+     "stakeholders": [
+      "Platform owners",
+      "Platform teams"
+     ],
+     "sources": [
+      "dora-accelerate-state-of-devops-2024"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "7.4",
+     "name": "Hold the experience to a quality bar",
+     "band": 4,
+     "desc": "Designers set and defend experience quality, judging what feels right, what is clear, and what is worthy of the brand. Agents produce variants inside the design system.",
+     "why": "Specialist craft still sets the quality bar inside each discipline (Truth 4). Agents make the variants cheap; choosing among them is taste. Placement is inference.",
+     "artifacts": [
+      "Final designs",
+      "Design-system contributions"
+     ],
+     "needs_earlier": "Prototypes that survived shaping.",
+     "needs_others": "Brand, accessibility and design-system owners.",
+     "stakeholders": [
+      "Design",
+      "Brand",
+      "Accessibility"
+     ],
+     "sources": [
+      "ideas-fin-how-we-design-when-code-writes-itself"
+     ],
+     "basis": "inference"
+    },
+    {
+     "id": "7.5",
+     "name": "Instrument for measurement",
+     "band": 1,
+     "desc": "Agents add the events, metrics, and dashboards required by the success measures, using agreed definitions before the change ships.",
+     "why": "Instrumentation follows mechanically from the measures set in Frame and can be verified by test. Placement is inference; no source in the library measures it directly.",
+     "artifacts": [
+      "Events and metrics",
+      "Dashboards"
+     ],
+     "needs_earlier": "Success measures and guardrails.",
+     "needs_others": "Analytics platform and data governance.",
+     "stakeholders": [
+      "Analytics",
+      "Data governance"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "7.6",
+     "name": "Write graded tests for AI features",
+     "band": 3,
+     "desc": "For AI parts of a product, people and agents write graded test cases that define good behavior; agents run them continuously and people read the failures.",
+     "why": "AI features are defined by graded cases and watched continuously. Deciding what good looks like needs domain experts, and finding new failure types still starts with people reading outputs.",
+     "artifacts": [
+      "Graded test cases",
+      "Failure taxonomy"
+     ],
+     "needs_earlier": "The outcome and the harms named in Frame.",
+     "needs_others": "Domain experts; model risk for the standard the tests must meet.",
+     "stakeholders": [
+      "Domain experts",
+      "Model risk",
+      "Engineering"
+     ],
+     "sources": [
+      "anthropic-demystifying-evals-ai-agents",
+      "lenny-newsletter-evals-hamel-shreya",
+      "airbnb-tech-eval-driven-development"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "n": 8,
+   "name": "Verify",
+   "goal": "Prove it is safe and allowed",
+   "move": "Verify",
+   "returns": {
+    "to": "build",
+    "label": "A failed check returns to Build"
+   },
+   "activities": [
+    {
+     "id": "8.1",
+     "name": "Run independent checks",
+     "band": 1,
+     "desc": "Checking agents test the change for function, security, accessibility, and performance, staying separate from the agents that built it.",
+     "why": "International supervisors accept agents checking agents when the checker is independent (FSB). Deterministic checks and tests are repeatable and verifiable.",
+     "artifacts": [
+      "Test and scan results"
+     ],
+     "needs_earlier": "The change, its tests and the obligations attached in Frame.",
+     "needs_others": "Security and accessibility teams, who own the standards being checked.",
+     "stakeholders": [
+      "Security",
+      "Accessibility",
+      "Quality engineering"
+     ],
+     "sources": [
+      "fsb-sound-practices-responsible-ai-adoption-2026"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "8.2",
+     "name": "Assemble the evidence the rules require",
+     "band": 2,
+     "desc": "Agents assemble the control evidence, test results, and trail a gate needs, mapped to each obligation and ready for whoever must attest.",
+     "why": "One bank's control assurance rose from 2,500 attributes a year to 12,000 a month (first-party, no control group). Good automation makes a gate easier to satisfy and never easier to skip.",
+     "artifacts": [
+      "Evidence pack mapped to obligations"
+     ],
+     "needs_earlier": "Check results and the trail from every earlier stage.",
+     "needs_others": "Control owners and internal audit, who define what counts as evidence.",
+     "stakeholders": [
+      "Control owners",
+      "Internal audit",
+      "Compliance"
+     ],
+     "sources": [
+      "itnews-cba-production-more-often-fewer-incidents",
+      "fi-swedbank-change-management-sanction"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "8.3",
+     "name": "Review for compliance and legal",
+     "band": 3,
+     "desc": "Agents walk a launch-review framework by category (privacy, regulation, claims, contracts, AI governance), skip what does not apply, and flag what does; counsel rules.",
+     "why": "A public product-counsel plugin does this today, calibrated on what blocked past launches. At Stripe, compliance agents pre-fetch the research and a person answers every question.",
+     "artifacts": [
+      "Review memo",
+      "Conditions to meet"
+     ],
+     "needs_earlier": "The evidence pack and the risk classification.",
+     "needs_others": "Legal, compliance and privacy.",
+     "stakeholders": [
+      "Legal",
+      "Compliance",
+      "Privacy"
+     ],
+     "sources": [
+      "github-anthropics-claude-for-legal",
+      "aws-stripe-compliance-agents"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "8.4",
+     "name": "Interpret the unclear rules",
+     "band": 5,
+     "desc": "Specialists in risk, compliance, and legal rule on unclear cases, such as a novel product, two conflicting rules, or a regulator's unstated expectation.",
+     "why": "Coding rules exposes gaps; interpreting them is the hard part, and it carries accountability to a regulator. Each ruling is recorded, so the next similar case becomes routine.",
+     "artifacts": [
+      "Rulings, recorded for reuse"
+     ],
+     "needs_earlier": "Questions the review could not settle.",
+     "needs_others": "Named specialists; sometimes the regulator.",
+     "stakeholders": [
+      "Legal",
+      "Compliance",
+      "Risk",
+      "Regulators"
+     ],
+     "sources": [
+      "ey-how-regulatory-inventories-deliver-more-value",
+      "uber-redlining-agent"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "8.5",
+     "name": "Validate models independently",
+     "band": 4,
+     "desc": "For changes that use models, independent validators challenge the design, data, and limits; agents run the tests and prepare the documentation.",
+     "why": "Model risk guidance asks for independent challenge by qualified people, and US guidance leaves agents out, so each bank sets its own standard. Test execution is automatable.",
+     "artifacts": [
+      "Validation report",
+      "Model limits"
+     ],
+     "needs_earlier": "Graded tests and their results.",
+     "needs_others": "Model risk management.",
+     "stakeholders": [
+      "Model risk",
+      "Data science"
+     ],
+     "sources": [
+      "federalreserve-sr-11-7-model-risk-guidance",
+      "occ-bulletin-2026-13-revised-model-risk-guidance"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "8.6",
+     "name": "Approve a new or significantly changed product",
+     "band": 5,
+     "desc": "For a new or significantly changed product, a cross-functional group and a senior committee approve, approve with conditions, or decline; agents prepare the proposal.",
+     "why": "Regulators expect a formal decision by accountable senior leaders for new products (FINRA, FCA Consumer Duty). The proposal is draftable; approval is an act of accountability.",
+     "artifacts": [
+      "Product approval, with conditions"
+     ],
+     "needs_earlier": "Review memo, evidence pack and target-market definition.",
+     "needs_others": "Compliance, legal, operations, finance and the senior approvers.",
+     "stakeholders": [
+      "Product approval committee",
+      "Compliance",
+      "Legal",
+      "Operations",
+      "Finance"
+     ],
+     "sources": [
+      "finra-ntm-05-26-reviewing-new-products",
+      "fca-fg22-5-consumer-duty-guidance"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "n": 9,
+   "name": "Release",
+   "goal": "Put it live and make the enterprise ready",
+   "move": "Release",
+   "returns": null,
+   "activities": [
+    {
+     "id": "9.1",
+     "name": "Ship small, reversible changes",
+     "band": 1,
+     "desc": "Changes below agreed thresholds for impact, observability, and reversibility go live on checks alone, with no board and no manual sign-off.",
+     "why": "The UK regulator found change boards approved over 90% of major changes. One bank's rule-based risk scoring barely beat chance, so thresholds need better signals and tuning from experience.",
+     "artifacts": [
+      "Release record"
+     ],
+     "needs_earlier": "Passed checks and a risk classification inside the limits.",
+     "needs_others": "Risk partners, who agree the limits with the area's owner; change management.",
+     "stakeholders": [
+      "Risk",
+      "Change management",
+      "Area owner"
+     ],
+     "sources": [
+      "fca-implementing-technology-change",
+      "arxiv-kapel-ing-change-incident-prediction"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "9.2",
+     "name": "Set bounded live tests for higher stakes",
+     "band": 4,
+     "desc": "People set the cohort, duration, customer-outcome measures, and stopping rules for a live test of a higher-stakes change; a risk agent enforces them.",
+     "why": "Pilots count as good practice with the UK regulator when outcome measures come first and results are split by customer group. Choosing exposure is risk appetite; enforcement is mechanical.",
+     "artifacts": [
+      "Test plan with limits and stopping rules"
+     ],
+     "needs_earlier": "Success measures, guardrails and any approval conditions.",
+     "needs_others": "Risk and compliance for the test limits.",
+     "stakeholders": [
+      "Risk",
+      "Compliance",
+      "Area owner"
+     ],
+     "sources": [
+      "fca-outcomes-monitoring-good-practice-2026"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "9.3",
+     "name": "Roll out in steps, roll back on a breach",
+     "band": 1,
+     "desc": "Agents widen exposure step by step, watch guardrail metrics at each step, and roll back automatically when a limit is crossed.",
+     "why": "Rollout against preset limits is deterministic and time-critical, which favors automation. At Meta, gating the riskiest half of changes caught 85 to 89% of those that caused incidents.",
+     "artifacts": [
+      "Rollout log",
+      "Rollback record"
+     ],
+     "needs_earlier": "Instrumentation and guardrails.",
+     "needs_others": "Site reliability and operations for limits and alerts.",
+     "stakeholders": [
+      "Site reliability",
+      "Operations"
+     ],
+     "sources": [
+      "arxiv-abreu-meta-diff-risk-llm-release"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "9.4",
+     "name": "Confirm operational readiness",
+     "band": 3,
+     "desc": "Agents walk a readiness checklist built from past incidents covering runbooks, capacity, alerts, fraud, and servicing effects. Operations leaders accept the remaining risk.",
+     "why": "AWS grows its readiness questions from its own incidents, each with a risk-rated answer. Answering from records suits agents; accepting risk belongs to whoever runs the operation.",
+     "artifacts": [
+      "Readiness review",
+      "Accepted risks"
+     ],
+     "needs_earlier": "The change, its limits and its dependencies.",
+     "needs_others": "Operations, fraud, servicing and resilience teams.",
+     "stakeholders": [
+      "Operations",
+      "Fraud",
+      "Servicing",
+      "Resilience"
+     ],
+     "sources": [
+      "aws-operational-readiness-reviews-whitepaper"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "9.5",
+     "name": "Ready support and the frontline",
+     "band": 2,
+     "desc": "Agents turn the release into help articles, internal guidance, training, and test questions, and update the support agent before customers ask.",
+     "why": "Intercom counts a feature as shipped only when its support agent can answer questions about it. An agent drafts the content and a named manager signs off (first-party).",
+     "artifacts": [
+      "Help content",
+      "Frontline guidance",
+      "Support agent tests"
+     ],
+     "needs_earlier": "An account of what was built.",
+     "needs_others": "Support, training and knowledge management.",
+     "stakeholders": [
+      "Support",
+      "Training",
+      "Branch and contact-center leaders"
+     ],
+     "sources": [
+      "intercom-fin-npi-agent-readiness"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "9.6",
+     "name": "Position the launch",
+     "band": 4,
+     "desc": "Product and marketing people decide who the launch is for, what it promises, and how the story is told; agents draft assets, variants, and channel plans.",
+     "why": "Producing assets is routine for agents. Positioning is a bet about customers and brand. Placement is inference from adjacent evidence.",
+     "artifacts": [
+      "Positioning",
+      "Launch assets"
+     ],
+     "needs_earlier": "The problem, the evidence and what the change promises.",
+     "needs_others": "Marketing, brand and sales; legal for claims.",
+     "stakeholders": [
+      "Marketing",
+      "Brand",
+      "Sales",
+      "Legal"
+     ],
+     "sources": [
+      "productschool-launch-checklist-product-marketers"
+     ],
+     "basis": "inference"
+    },
+    {
+     "id": "9.7",
+     "name": "Notify customers and regulators",
+     "band": 3,
+     "desc": "Agents draft customer notices, disclosures, terms changes, and regulator notifications from the change record; legal and compliance approve the wording.",
+     "why": "Drafting from a complete trail is routine. Disclosures and notifications carry legal effect, so approval stays with named people. Inference; no direct source in the library.",
+     "artifacts": [
+      "Customer notices",
+      "Disclosures",
+      "Regulator notifications"
+     ],
+     "needs_earlier": "The decision record, approvals and conditions.",
+     "needs_others": "Legal, compliance, regulatory affairs and customer communications.",
+     "stakeholders": [
+      "Legal",
+      "Compliance",
+      "Regulatory affairs",
+      "Communications"
+     ],
+     "sources": [],
+     "basis": "inference"
+    },
+    {
+     "id": "9.8",
+     "name": "Coordinate the launch",
+     "band": 2,
+     "desc": "Agents run the launch plan, tracking readiness status from each team's systems, calendar holds, go or no-go inputs, and stakeholder updates.",
+     "why": "Status and coordination are fetch-and-carry. Vendor agents already watch critical-path tasks and send updates. A person makes the go or no-go call on a major launch.",
+     "artifacts": [
+      "Launch plan",
+      "Go or no-go record"
+     ],
+     "needs_earlier": "Readiness from every activity in this stage.",
+     "needs_others": "Every team with a launch task.",
+     "stakeholders": [
+      "Launch teams",
+      "Sponsors"
+     ],
+     "sources": [
+      "servicenow-docs-now-assist-spm-release-notes"
+     ],
+     "basis": "mixed"
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "n": 10,
+   "name": "Learn",
+   "goal": "Measure impact and open the next round",
+   "move": "Learn",
+   "returns": {
+    "to": "sense",
+    "label": "What is learned returns to Sense, and next tests return to Shape"
+   },
+   "activities": [
+    {
+     "id": "10.1",
+     "name": "Read results against the hypothesis",
+     "band": 2,
+     "desc": "Agents read in-market results against what the statement of intent said would prove it wrong, split by customer group, and state what was learned.",
+     "why": "Spotify's platform checks every experiment for validity and regressions automatically (first-party). Readouts are mechanical once measures are fixed in advance.",
+     "artifacts": [
+      "Results readout"
+     ],
+     "needs_earlier": "Instrumentation, success measures and what would prove the bet wrong.",
+     "needs_others": "Analytics for the experiment platform.",
+     "stakeholders": [
+      "Analytics",
+      "Finance"
+     ],
+     "sources": [
+      "spotify-engineering-experiments-with-learning"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.2",
+     "name": "Watch live changes and respond",
+     "band": 2,
+     "desc": "Risk and steward agents watch every change after release, investigate anomalies, propose fixes, and roll back within limits; people lead serious incidents.",
+     "why": "Ramp's on-call agent posts an incident report in about 13 minutes and hands fixes to a coding agent for human review (first-party). The limits move with experience.",
+     "artifacts": [
+      "Anomaly reports",
+      "Incident reviews"
+     ],
+     "needs_earlier": "Release limits and guardrails.",
+     "needs_others": "Operations and incident management.",
+     "stakeholders": [
+      "Operations",
+      "Incident management",
+      "Risk"
+     ],
+     "sources": [
+      "ramp-builders-how-we-built-oca"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.3",
+     "name": "Fix paper cuts",
+     "band": 1,
+     "desc": "Steward agents clear small defects and friction in their platform, journey, or process as they appear, inside limits agreed in advance.",
+     "why": "Small, observable, reversible changes are the clearest case for release without review. Shopify's agent went from 36% to 77% of changes accepted in two months on better context alone.",
+     "artifacts": [
+      "Small fixes, each with its trail"
+     ],
+     "needs_earlier": "Signals from live use.",
+     "needs_others": "The person who answers for the area, for the limits.",
+     "stakeholders": [
+      "Area owner",
+      "Platform teams"
+     ],
+     "sources": [
+      "x-tobi-learning-on-the-shop-floor"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "10.4",
+     "name": "Learn from support and operations",
+     "band": 2,
+     "desc": "Agents mine support contacts, complaints, and operational exceptions tied to the change, and feed missing policies and unrecorded fixes into shared knowledge.",
+     "why": "Airbnb captures support agents' choices and flags in the flow of work, cutting model updates from about three months to weekly (first-party).",
+     "artifacts": [
+      "Post-launch themes",
+      "Knowledge updates"
+     ],
+     "needs_earlier": "The release and its support content.",
+     "needs_others": "Support, complaints and operations.",
+     "stakeholders": [
+      "Support",
+      "Complaints",
+      "Operations"
+     ],
+     "sources": [
+      "arxiv-airbnb-agent-in-the-loop",
+      "nber-brynjolfsson-generative-ai-at-work"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.5",
+     "name": "Monitor customer outcomes",
+     "band": 3,
+     "desc": "Agents track outcome measures by customer group, including vulnerable customers, and draft the monitoring report; accountable owners decide remedies.",
+     "why": "The UK regulator expects reasons for thresholds, tested remedies, named owners, and board visibility. Tracking is automatic; deciding a remedy is accountable judgment.",
+     "artifacts": [
+      "Outcome monitoring report",
+      "Remedies with owners"
+     ],
+     "needs_earlier": "Customer-outcome measures set in Frame.",
+     "needs_others": "Compliance, conduct risk and the board.",
+     "stakeholders": [
+      "Compliance",
+      "Conduct risk",
+      "Board"
+     ],
+     "sources": [
+      "fca-outcomes-monitoring-good-practice-2026"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.6",
+     "name": "Keep the trail and add to shared knowledge",
+     "band": 1,
+     "desc": "Agents keep what is in market linked to its problem, evidence, intent, and decisions, writing lessons, constraints, and workarounds into shared knowledge.",
+     "why": "Lineage as a byproduct of work is the pattern at Uber, Shopify, and Ramp, and regulators already expect the record. What was never written down cannot be recovered.",
+     "artifacts": [
+      "The trail",
+      "Shared knowledge entries"
+     ],
+     "needs_earlier": "Every artifact on this line.",
+     "needs_others": "Nobody, when the work happens where agents can see it.",
+     "stakeholders": [
+      "Audit",
+      "Future teams"
+     ],
+     "sources": [
+      "pragmatic-engineer-ubers-ai-infra-from-the-inside",
+      "x-tobi-learning-on-the-shop-floor",
+      "x-eglyman-introducing-glass-learn-things-once"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.7",
+     "name": "Set up the next tests",
+     "band": 2,
+     "desc": "Agents propose and set up the next tests from what was learned, specifying variants, cohorts, sample sizes, and guardrails. Routine ones start on their own inside the test limits.",
+     "why": "Experiment setup is structured and repeatable, and platforms already automate much of it. The person holding the thesis steers which questions deserve a test. Partly inference.",
+     "artifacts": [
+      "Next test plans"
+     ],
+     "needs_earlier": "The results readout.",
+     "needs_others": "Analytics and risk for the test limits.",
+     "stakeholders": [
+      "Analytics",
+      "Risk"
+     ],
+     "sources": [
+      "spotify-engineering-experiments-with-learning"
+     ],
+     "basis": "mixed"
+    },
+    {
+     "id": "10.8",
+     "name": "Judge what the results mean",
+     "band": 5,
+     "desc": "The person who holds the thesis judges whether the bet worked, what the surprises mean, and whether to scale, change, or stop. This opens the next round.",
+     "why": "People who only watch a reliable system lose attention and skill, so judgment has to be practiced on purpose. Reading surprise against strategy is the next act of discovery.",
+     "artifacts": [
+      "Updated hypothesis",
+      "Decision record for the next round"
+     ],
+     "needs_earlier": "Readouts, outcome monitoring and post-launch themes.",
+     "needs_others": "Colleagues and customers, for what the numbers cannot say.",
+     "stakeholders": [
+      "Area owner",
+      "Peers",
+      "Customers"
+     ],
+     "sources": [
+      "bainbridge-ironies-of-automation",
+      "hbs-dellacqua-falling-asleep-at-the-wheel"
+     ],
+     "basis": "evidence"
+    },
+    {
+     "id": "10.9",
+     "name": "Answer for the outcome",
+     "band": 5,
+     "desc": "The person who answers for the product area accounts for how it performs to leadership, risk committees, and regulators; agents prepare the material.",
+     "why": "There is no sign of accountability moving to agents, and supervisors are firming it up. Accountability attaches to outcomes, so it stays with a person while individual changes flow.",
+     "artifacts": [
+      "Outcome reviews",
+      "Committee and regulator reporting"
+     ],
+     "needs_earlier": "The trail and the outcome monitoring report.",
+     "needs_others": "Leadership, risk committees, regulators.",
+     "stakeholders": [
+      "Leadership",
+      "Risk committees",
+      "Regulators"
+     ],
+     "sources": [
+      "fsb-sound-practices-responsible-ai-adoption-2026",
+      "lenny-podcast-sherwin-wu-openai-codex"
+     ],
+     "basis": "evidence"
+    }
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "head": "Automated work clusters at both ends of most stages",
+   "body": "Gathering at the start and recording at the end run themselves in most stages: watching signals, checking prior work, attaching rules, assembling briefs and evidence, keeping the trail. The judgment sits in the middle, where someone chooses."
+  },
+  {
+   "head": "Enterprise coordination shifts the most",
+   "body": "Dependencies, platform onboarding, evidence for gates, and launch coordination are mostly agent-led or shared at five years. This is the organizational glue the thesis describes, and the stretch of the line where a large enterprise gains the most time."
+  },
+  {
+   "head": "Judgment recurs along the whole line",
+   "body": "Eight activities, spread across six of the ten stages, remain a person's call: choosing the problem, forming the hypothesis, making the bet, trading priorities, interpreting unclear rules, approving a new product, judging results, answering for the outcome."
+  },
+  {
+   "head": "Agent-run placements depend on groundwork",
+   "body": "Agent-run placements assume written knowledge kept current, rules held as data, safe copies of systems to test against, and release limits that risk partners accept. Where that groundwork is missing, an activity sits one or two bands to the right."
+  }
+ ],
+ "tensions": [
+  {
+   "head": "A linear timeline flattens work that loops",
+   "body": "The system description gives eleven moves in flexible order. This page keeps them in sequence because a timeline was asked for, groups Prototype and Challenge as Shape, and marks five returns. Discovery work in particular stays open-ended."
+  },
+  {
+   "head": "Classification can be misread as a process rule",
+   "body": "The thesis says choosing problems to pursue and inventing answers defy step-by-step checklists. The bands describe who is likely to carry an activity, while saying nothing about how a person should do the judgment work."
+  },
+  {
+   "head": "Describing an idea and testing it converge",
+   "body": "Truth 6 says describing an idea and trying it stop being separate phases. Frame and Shape are drawn as two stages here, with a return arrow between them, though in practice they interleave."
+  },
+  {
+   "head": "Design, Build, and Verify have thin support in the thesis",
+   "body": "No truth yet covers where engineering attention goes in these stages. Placements there lean on outside evidence about risk-stratified review and independent checking, and on inference."
+  },
+  {
+   "head": "Agent-to-agent settlement remains unproven",
+   "body": "Truth 12 has steward agents negotiating routine integrations. No production example exists yet, so asking owners sits at Shared and trading priorities stays at Human judgment. Both could move left if published terms work at enterprise scale."
+  },
+  {
+   "head": "Automation absorbs the tasks newcomers learn on",
+   "body": "Most activities placed at Runs itself or Agent-led are the tasks juniors used to learn on. The line shows where judgment is needed while leaving open how it is taught."
+  }
+ ]
+}
