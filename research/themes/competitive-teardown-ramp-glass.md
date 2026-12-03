@@ -20,16 +20,20 @@ Skills, prompts and corrections made by one employee propagate to the team so th
 - [Today, we're launching Glass (Geoff Charles X post)](sources/x-geoffintech-glass-launch.md): "Adoption, it turns out, is the easy part. The hard part is making AI work compound." (competitive-teardown-ramp-glass)
 - [Introducing Glass (Ramp X post)](sources/x-tryramp-introducing-glass.md): tagline contrasts individual speed with company-level learning (competitive-teardown-ramp-glass)
 - [Other Ramp (@tryramp) posts about Glass, Apr-May 2026](sources/x-tryramp-other-glass-posts.md): company-account amplification; Ramptables episode on the Glass builders (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): Nov 2026: shared spaces used to share "best practices for building artifacts like pitch decks, prototypes, and budgets"; "AI is extremely single player" framed as the problem (competitive-teardown-ramp-glass)
+- [A deeper look at Glass (Ramp X film, Nov 2026)](sources/x-tryramp-glass-deeper-look.md): "Create your company brain ... Where knowledge compounds"; "Knowledge added" by several named collaborators (competitive-teardown-ramp-glass)
 
 ## skills-marketplace: A versioned skills marketplace with hidden Git
 Skills as markdown in a Git repo, reviewed like code, with the VCS hidden from non-engineers behind publish. A concrete mechanism for sharing agent know-how.
 - [How We Built Glass: Vibe Coding a Product Used by 700 People](sources/x-shanebuchan-how-we-built-glass.md): Dojo publish = branch + PR + review behind the scenes (competitive-teardown-ramp-glass)
 - [We Built Every Employee at Ramp Their Own AI Coworker](sources/x-sebgoddijn-glass-article.md): Dojo plus the Sensei recommender (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): Nov 2026: a skill shown as a pinned markdown file inside a team space, naming the Linear plugin it uses; admin has a Plugins section (no Dojo shown) (competitive-teardown-ramp-glass)
 
 ## memory-architecture: Memory as inspectable files from an offline pipeline
 Agent memory built on first connection, refreshed by a periodic pipeline, read-only during sessions.
 - [How We Built Glass: Vibe Coding a Product Used by 700 People](sources/x-shanebuchan-how-we-built-glass.md): 24h pipeline, write-once-read-many memory files (competitive-teardown-ramp-glass)
 - [We Built Every Employee at Ramp Their Own AI Coworker](sources/x-sebgoddijn-glass-article.md): memory built from authenticated connections, 24h synthesis and cleanup (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): Nov 2026: per-space guide applied to every chat, owner-controlled pinned knowledge, and a one-file company wiki (8,000 characters) read in every chat; relation to the April memory pipeline not stated (competitive-teardown-ramp-glass)
 
 ## cost-control-routing: Cost metering and model routing built into the harness
 Open access to frontier models blew budgets; Ramp added per-project meters, limits and a router that picks the model.
@@ -40,6 +44,7 @@ Open access to frontier models blew budgets; Ramp added per-project meters, limi
 - [Ramp Router launch posts (Jul 20, 2026)](sources/x-ramp-router-launch-posts.md): the 30% bill cut is a Router claim from July 2026, 'without any performance degradation' (Zaks); no published data (competitive-teardown-ramp-glass)
 - [Ramp built an AI agent harness in six weeks](sources/thenewstack-ramp-laminar-agent-harness.md): independent data point on in-harness routing, LangChain Open SWE -64% median cost/thread, no significant quality change (competitive-teardown-ramp-glass)
 - [Building Laminar: Ramp's Managed Agents Platform](sources/ramp-builders-building-laminar.md): Ramp Router sits in the harness as the LLM gateway; model choice per cost/latency/performance (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): Nov 2026: "Auto" model picker; requests "routed to the best one, balancing cost, speed, and output" across OpenAI, Anthropic, xAI and Moonshot models (vendor claim) (competitive-teardown-ramp-glass)
 
 ## single-agent-many-skills: One agent with many skills, not many agents
 Consolidate to one agent and one conversational surface, extended by skills and tools.
@@ -96,6 +101,8 @@ Start agents as suggestions, measure against ground truth, then let users raise 
 ## shared-persistent-sessions: Shared, persistent, multi-user agent sessions
 - [Building Laminar: Ramp's Managed Agents Platform](sources/ramp-builders-building-laminar.md): async-by-default, always-open sessions with HITL approvals, steering and multiplayer; session state in Postgres decoupled from sandboxes; cloud workers so 'laptop goes to sleep' no longer matters (first-party) (competitive-teardown-ramp-glass)
 - [Why We Built Our Own Background Agent](sources/ramp-builders-why-we-built-background-agent.md): every Inspect session is multiplayer, prompts attributed per person, state synced across Slack, web, extension, PR and hosted VS Code (first-party) (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): joining a shared space shows "all chats and files in this space, including everything already here" (competitive-teardown-ramp-glass)
+- [A deeper look at Glass (Ramp X film, Nov 2026)](sources/x-tryramp-glass-deeper-look.md): group chat where people join and ask Glass to update a slide from meeting notes (competitive-teardown-ramp-glass)
 
 ## research-synthesis-agents: Research synthesis agents
 - [Meet Ramp Research: Our Agentic Data Analyst](sources/ramp-builders-meet-ramp-research.md): Slack data agent; 1,476 questions answered in four weeks versus 66 in the human help channel (first-party) (competitive-teardown-ramp-glass)
@@ -103,6 +110,8 @@ Start agents as suggestions, measure against ground truth, then let users raise 
 ## org-context-grounding: Agents work when grounded in organisation context
 - [Meet Ramp Research: Our Agentic Data Analyst](sources/ramp-builders-meet-ramp-research.md): grounding in dbt, Looker and Snowflake metadata plus domain-owner docs (competitive-teardown-ramp-glass)
 - [How To Build Agents Users Can Trust](sources/ramp-builders-agents-users-can-trust.md): customer's expense policy brought in as editable context the agent cites (competitive-teardown-ramp-glass)
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): company wiki tells Glass to ground company facts "in connected sources or explicit user input; do not invent missing details" (competitive-teardown-ramp-glass)
+- [A deeper look at Glass (Ramp X film, Nov 2026)](sources/x-tryramp-glass-deeper-look.md): working status cites its sources (Notion brand guidelines, a Google Sheets finance "SOT") (competitive-teardown-ramp-glass)
 
 ## human-review-gates: Human review gates on agent output
 - [Why We Built Our Own Background Agent](sources/ramp-builders-why-we-built-background-agent.md): PRs open under the requesting user's GitHub identity so nobody approves their own agent's work (competitive-teardown-ramp-glass)
@@ -111,3 +120,12 @@ Start agents as suggestions, measure against ground truth, then let users raise 
 
 ## harness-portability: Harness portability
 - [How we built OCA, our AI on-call assistant](sources/ramp-builders-how-we-built-oca.md): OCA runs inside Claude Code or Codex depending on which models perform better; switched to GPT-6 Astra (first-party) (competitive-teardown-ramp-glass)
+
+## scoped-governance-containers: Governance scoped to a project or workspace
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): Glass organised around private, shared and company spaces; each has a guide for every chat, pinned files only owners/managers change, member roles (Full access / Can use) and an access setting (competitive-teardown-ramp-glass)
+
+## remote-agent-invocation: Remote agent invocation
+- [Glass in 2 minutes (Teddy Riker X video)](sources/x-teddyriker-glass-in-2-minutes.md): automations with prose instructions, schedule and time zone, Run now/Pause/Resume and run history; polling jobs such as "follow up when PR merges, every 15 minutes" (competitive-teardown-ramp-glass)
+
+## agent-as-service-many-surfaces: The agent as a service with many surfaces
+- [A deeper look at Glass (Ramp X film, Nov 2026)](sources/x-tryramp-glass-deeper-look.md): "Across the tools you already use": Glass invoked by an @Glass mention in a Gmail reply (one frame; shipped status unverified) (competitive-teardown-ramp-glass)

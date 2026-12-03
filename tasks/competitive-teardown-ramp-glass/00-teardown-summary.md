@@ -1,6 +1,6 @@
 # Teardown: Ramp Glass (summary)
 
-Date: 2026-10-24. Claims were re-checked against the sources the same day.
+Date: 2026-10-24, audited the same day (see); updated 2026-11-24 with two November X videos ([below](#november-2026-what-the-two-x-videos-add)).
 
 Source notes live in the research library (`../../research/sources/`). Primary: [launch video](../../research/sources/ramp-introducing-glass.md), [Goddijn article](../../research/sources/x-sebgoddijn-glass-article.md), [Buchan build story](../../research/sources/x-shanebuchan-how-we-built-glass.md), [Charles "AI pilled"](../../research/sources/x-geoffintech-ai-pilled-article.md), [Glyman launch article](../../research/sources/x-eglyman-introducing-glass-learn-things-once.md), [Ramp "Building Laminar"](../../research/sources/ramp-builders-building-laminar.md), [Charles on the Lenny's channel](../../research/sources/lenny-podcast-geoff-charles-product-when-coding-solved.md), [Pragmatic Summit talk](../../research/sources/pragmatic-engineer-ramp-lessons-new-ai-product.md), [Router launch posts](../../research/sources/x-ramp-router-launch-posts.md), [Notion video](../../research/sources/notion-inside-ramps-custom-agent-os.md). Independent: [The New Stack on Laminar](../../research/sources/thenewstack-ramp-laminar-agent-harness.md) (which itself relies on Ramp's post). The sourced X-post list is [06-x-posts-ramp-leaders-about-glass.md](06-x-posts-ramp-leaders-about-glass.md).
 
@@ -8,7 +8,7 @@ Source notes live in the research library (`../../research/sources/`). Primary: 
 
 ## What Glass is
 
-A company-wide AI "coworker" workspace that Ramp built for its own employees from early 2026 and opened to outside companies in early access on 2026-10-13 (ramp.com/glass; "onboarding the first businesses personally"; no public pricing found). Tagline: "AI made every employee faster. Glass makes the entire company smarter." Glyman's framing: "We learn things once." A Ramp CTO post (Oct 20) calls it "glass - general purpose coworker", one of two products on "a single set of rails" with Stack, the accounting harness.
+A company-wide AI "coworker" workspace that Ramp built for its own employees from early 2026 and opened to outside companies in early access on 2026-10-13 (ramp.com/glass; "onboarding the first businesses personally"; no public pricing found). On 2026-11-23 Ramp's call to action became "Join the waitlist", and the positioning line "The AI workspace designed for your entire company". Tagline: "AI made every employee faster. Glass makes the entire company smarter." Glyman's framing: "We learn things once." A Ramp CTO post (Oct 20) calls it "glass - general purpose coworker", one of two products on "a single set of rails" with Stack, the accounting harness.
 
 **Form factor changed between April and October, and the sources disagree accordingly.**
 - April 2026 (Goddijn, Buchan, Charles): a desktop app installed on managed laptops, Okta SSO, built on Anthropic's Claude Agent SDK ("our own version of Claude Code's Cowork"), with MCP connections and scheduled automations running on the laptop ("turns your laptop into a server").
@@ -28,6 +28,34 @@ Treat April statements about where Glass runs and what SDK it uses as historical
 - **Multiplayer.** Share a session with a teammate (support agent hands a ticket session to an engineer).
 - **Cost control.** Per-project cost "meter, like a taxi"; limits set before they are crossed; finance visibility; every request through Ramp Router.
 - **Under the hood (Laminar).** FastAPI, SSE streaming, Temporal for durable orchestration, Postgres for sessions/messages, S3, worker fleet, "sandbox-as-a-tool" (session lifetime decoupled from sandbox lifetime), own trace-debugging UI.
+
+## November 2026: what the two X videos add
+
+Two Ramp videos posted on X: a 34-second brand film from [@tryramp, Nov 23](../../research/sources/x-tryramp-glass-deeper-look.md) (music only; all on-screen text), and a 1:47 product walkthrough from [Teddy Riker, Product Management, Nov 24](../../research/sources/x-teddyriker-glass-in-2-minutes.md) (spoken, with screen recordings). Both are Ramp's own demos (vendor claim); the walkthrough uses Ramp's internal spaces and a demo company. Post texts are in [06, section E](06-x-posts-ramp-leaders-about-glass.md#e-november-2026-videos-added-2026-11-24). Key frames, with what each shows: [08-glass-video-frames.md](08-glass-video-frames.md) (Ramp's images, published for commentary, with a few employee details redacted). Verbatim transcripts are kept locally.
+
+**New: the product is now organised around spaces.** None of the April or October sources described this. "Everything in Glass revolves around the concept of a space": a bundle of files, connections (email, calendar, documents), background automations and chats. Three tiers:
+- **Private space**, one per user: "your executive assistant", personal tools, daily briefs and scheduled tasks, "private to only you".
+- **Shared spaces**: members with roles ("Full access", "Can use"); access can be set org-wide ("Everyone at Ramp"); anyone who joins "can see all chats and files in this space, including everything already here". Ramp's own include a 67-member product team space, a marketing intake space and a customer-feedback space, each linked to Slack channels.
+- **Company space**, one per organisation, everyone in by default: "the new hire starter kit" (goals, team structure, tools, data definitions). In admin it is a single "Company Wiki" file, "In every chat ... One file, up to 8,000 characters".
+
+**What a space holds (from the screens).** Tabs Overview, Files, Automations, Chats, Apps. A **space guide** ("Give Glass context and instructions for every chat in this space"; "Choose a guide" or "Write with Glass"). **Pinned knowledge** ("the policies, playbooks and templates this space works from"; only owners and managers can change it), which is where skills now show up: a "Daily Standup Topics Skill" markdown file naming the Linear plugin it uses. No Dojo marketplace appears in either video.
+
+**Automations are first-class.** Each has prose instructions, a schedule and time zone, output to the same chat, Run now / Pause / Resume and a run history. Examples in Ramp's team space: "Follow up when Glass PR #4161 merges, every 15 minutes", "Thursday async standup", "Daily Glass customer-call engineer coverage". One internal automation's instructions set its own limits ("No publishing, no external messages, no editing published content"); the video does not show whether limits like that are enforced or only written down.
+
+**Company wiki as grounding and safety text.** The demo wiki tells Glass to ground company facts "in connected sources or explicit user input; do not invent missing details" and to treat payments, transfers, card changes and accounting entries "as real, with normal authorization, review and safety requirements". For a fintech, the always-loaded layer carries operating rules as well as facts.
+
+**Routing shown to users.** The composer's model picker defaults to "Auto"; Riker: requests are "routed to the best one, balancing cost, speed, and output", with a graphic mapping prompt types to OpenAI, Anthropic, xAI and Moonshot models (vendor claim; consistent with Router, no numbers).
+
+**Surfaces and collaboration.** The brand film shows a group chat (people join; one asks Glass to update slide 14 from meeting notes), status lines that name their sources ("Tailoring messaging" from a Notion brand guide), and Glass called by an "@Glass" mention inside a Gmail reply ("Across the tools you already use"). That Gmail frame is a single shot; whether the integration has shipped is unverified. Riker's demo runs in a macOS desktop app, with admin sections Browser, Plugins, Company Wiki, Users, Usage & billing.
+
+**Framing claims (vendor).** Riker's post says the "biggest themes we hear from customers" are a private EA for every employee, a shared company foundation, and team processes that outlast individuals. This is the first Ramp statement about outside customers' needs, but it reports no names and no data. The film's line is "Create your company brain ... Where knowledge compounds"; Riker's problem statement is "Today, AI is extremely single player."
+
+**What this changes in the teardown above.**
+- *How it works / Memory*: the April design (memory files rebuilt by a 24-hour pipeline) is no longer what Ramp demonstrates. What it shows now is container-scoped context: a guide per space, pinned files per space, and a budgeted company file. Whether the pipeline still runs underneath is unknown.
+- *Skills and Dojo*: skills appear as pinned files in a space. The marketplace and the 350+ count are not mentioned to outside buyers.
+- *Multiplayer*: this has grown from handing off a session to persistent shared spaces with roles and history.
+- *Design choices*: add **12. Scope context and governance by container** (private / team / company, each with its own guide, pinned knowledge, members and automations), and **13. A small, always-loaded company layer with a hard size limit**.
+- *Claims vs evidence*: no new numbers. The customer themes are unquantified vendor statements.
 
 ## Harness and agent design choices worth studying (not copying)
 
@@ -72,7 +100,7 @@ Treat April statements about where Glass runs and what SDK it uses as historical
 - X coverage is from web search plus page reads, not timelines (login wall). Authors' replies and some post ids (Ramptables, rahul's rails thread, Patel's Router thread) were not retrieved; no posts by Sobel, Kipperman, Leavenworth, Horn or Kronick surfaced.
 - Not read: Laminar's four deep-dive posts (Tools, Sandboxes, Connectors, Developer Experience), Ramp's "Agentic identity" and token-spend posts, the Ramptables video, open-inspect, third-party teardowns.
 - Goddijn's X bio now reads "prev created Glass @tryramp" (search snippet, unverified): the lead builder appears to have left.
-- Nothing here comes from using Glass.
+- Nothing here comes from using Glass. The November videos are vendor demos (one with demo data); the transcript of Riker's video is a local Whisper transcript, and the Ramp film has no speech.
 
 ## Options by dimension
 
@@ -90,6 +118,7 @@ Glass is one data point on the menu, not a pattern to copy. Its design choices a
 - [work-structure](../../options/DIMENSIONS.md#work-structure-how-structured-the-work-is-what-agent-shape-fits-and-the-unit-of-an-agent): one agent, many skills; Glass as the define-stage agent in a chain.
 - [review-and-autonomy](../../options/DIMENSIONS.md#review-and-autonomy-review-and-autonomy): Policy Agent's autonomy slider and labelled evals.
 - [adoption-model](../../options/DIMENSIONS.md#adoption-model-adoption-and-enablement-model): product-led enablement vs mandates, leaderboards and a proficiency ladder.
+- November 2026 additions, proposed and not yet merged: [context-and-memory](../../options/DIMENSIONS.md#context-and-memory-context-and-memory) (tiered containers plus a budgeted company layer), [session-persistence-sharing](../../options/DIMENSIONS.md#session-persistence-sharing-session-persistence-sharing-and-handoff) (team space as the unit of sharing and governance), [remote-invocation-route](../../options/DIMENSIONS.md#remote-invocation-route-how-a-primary-harness-reaches-a-remote-or-deployed-agent) (scheduled jobs whose limits are written in prose), and an evidence row for [agent-interface](../../options/DIMENSIONS.md#agent-interface-agent-interface-own-app-chat-or-embedded) (@mention from Gmail).
 
 Cross-cutting question added: Ramp changed its answers on loop-source and runtime-location within six months; the next phase should take a path that can be revisited, not a one-time pick.
 

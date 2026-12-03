@@ -173,6 +173,33 @@ Quoted in https://x.com/omarsar0/status/2113435080278360133: "after much experim
 ### D5. Third-party, for context only
 - elvis (@omarsar0, Oct 22, 2026): "Build your own harness, folks! Highly recommended reading on Ramp's own agent harness..." lists Laminar design choices (sandbox-as-a-tool, Postgres/S3, always-open agent sessions, "going all-in on cloud"). Commentary on the Ramp post, not independent verification. https://x.com/omarsar0/status/2113435080278360133
 
+## E. November 2026 videos (added 2026-11-24)
+
+Retrieved with yt-dlp (post text, author and date from the post metadata); videos transcribed locally and read frame by frame. What each shows is in the source notes.
+
+### E1. Ramp (@tryramp), Nov 23, 2026 (14:15 UTC)
+https://x.com/tryramp/status/2124869475983929695 (313 likes, 21 reposts on 2026-11-24)
+
+> The world’s best AI models keep getting better. But access to intelligence alone doesn’t translate into better outcomes for your business.
+>
+> Our belief is simple: AI should understand your business, work alongside your team, and help you get things done, without having to explain everything from scratch.
+>
+> Today, we’re sharing a deeper look at what we’ve been building. Join the waitlist at https://t.co/OEk87lJ9Do.
+
+34-second music-only film ("The AI workspace designed for your entire company", "Where knowledge compounds"); the link resolves to ramp.com/glass. Note: [x-tryramp-glass-deeper-look](../../research/sources/x-tryramp-glass-deeper-look.md).
+
+### E2. Teddy Riker (@teddy_riker; "Product Management, Ramp" per the video), Nov 24, 2026 (15:31 UTC)
+https://x.com/teddy_riker/status/2125251023820448168 (56 likes, 3 reposts on 2026-11-24)
+
+> Biggest themes we hear from customers on Glass:
+> 1. Every employee should have their own private EA
+> 2. AI use should start from a shared company foundation
+> 3. Team processes need to outlast individuals
+>
+> How this works in Glass, in 2 minutes ⬇️ https://t.co/OjODzsWwHX
+
+1:47 product walkthrough to camera with screen recordings: spaces (private, shared, company), automations, company wiki, model routing. Note: [x-teddyriker-glass-in-2-minutes](../../research/sources/x-teddyriker-glass-in-2-minutes.md).
+
 ## Audit notes (2026-10-24)
 
 - All posts in sections A, B and D1/D2 were re-opened or opened and their text, author handle and timestamp confirmed against the rendered page. The Glyman article text in A2 was corrected to the page's exact glyphs (curly apostrophes/quotes); words were unchanged.
